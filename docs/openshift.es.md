@@ -93,9 +93,42 @@ Se valida con `bin/operator-sdk bundle validate bundle/<versión> --select-optio
 ### Dónde está publicado
 
 - **OperatorHub.io**: publicado, [https://operatorhub.io/operator/dx-delivery-operator](https://operatorhub.io/operator/dx-delivery-operator) (primera versión 0.15.0, ahora 0.17.0, canal `alpha`).
-- **Catálogo comunitario de OpenShift** (el OperatorHub que trae OpenShift, catálogos v4.16 a v4.22): enviado con la
-  0.17.0, ha pasado el pipeline de Red Hat y **está pendiente de la aprobación de un mantenedor**
-  ([community-operators-prod#12110](https://github.com/redhat-openshift-ecosystem/community-operators-prod/pull/12110)). Esta página se actualizará cuando se acepte.
+- **Catálogo comunitario de OpenShift** (el OperatorHub que trae OpenShift, catálogos v4.16 a v4.22): **publicado**
+  desde el 30-nov-2026 con la 0.17.0 ([community-operators-prod#12110](https://github.com/redhat-openshift-ecosystem/community-operators-prod/pull/12110)), fuente de catálogo `community-operators`.
+
+### Instalar desde la consola de OpenShift
+
+1. En la consola web de OpenShift, ve a **Operators › OperatorHub**.
+2. Busca **DX Delivery Operator** (proveedor EUROPESIP, catálogo *Community*) y pulsa **Install**.
+3. Deja el canal `alpha` y el modo de instalación por defecto, y pulsa **Install**.
+4. Acepta la licencia de HCL DXClient: edita la Subscription (**Installed Operators › DX Delivery Operator ›
+   Subscription › Actions › Edit Subscription**) y añade, dentro de `spec`:
+
+   ```yaml
+   config:
+     env:
+       - name: DXCLIENT_ACCEPT_LICENSE
+         value: "true"
+   ```
+
+O crea la Subscription directamente con `oc apply` (así el operador se instala ya con la licencia aceptada):
+
+```yaml
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: dx-delivery-operator
+  namespace: openshift-operators
+spec:
+  channel: alpha
+  name: dx-delivery-operator
+  source: community-operators
+  sourceNamespace: openshift-marketplace
+  config:
+    env:
+      - name: DXCLIENT_ACCEPT_LICENSE
+        value: "true"
+```
 
 ### Instalar desde OperatorHub.io
 
