@@ -92,9 +92,42 @@ Validate it with `bin/operator-sdk bundle validate bundle/<version> --select-opt
 ### Where it is published
 
 - **OperatorHub.io**: published, [https://operatorhub.io/operator/dx-delivery-operator](https://operatorhub.io/operator/dx-delivery-operator) (first version 0.15.0, now 0.17.0, channel `alpha`).
-- **OpenShift community catalog** (the OperatorHub embedded in OpenShift, catalogs v4.16 to v4.22): submitted with
-  0.17.0, it passed the Red Hat pipeline and is **waiting for a maintainer approval**
-  ([community-operators-prod#12110](https://github.com/redhat-openshift-ecosystem/community-operators-prod/pull/12110)). This page will be updated when it is merged.
+- **OpenShift community catalog** (the OperatorHub embedded in OpenShift, catalogs v4.16 to v4.22): **published**
+  since 30-nov-2026 with 0.17.0 ([community-operators-prod#12110](https://github.com/redhat-openshift-ecosystem/community-operators-prod/pull/12110)), catalog source `community-operators`.
+
+### Install from the OpenShift console
+
+1. In the OpenShift web console, go to **Operators › OperatorHub**.
+2. Search for **DX Delivery Operator** (provider EUROPESIP, *Community* catalog) and click **Install**.
+3. Keep channel `alpha` and the default install mode, and click **Install**.
+4. Accept the HCL DXClient licence: edit the Subscription (**Installed Operators › DX Delivery Operator ›
+   Subscription › Actions › Edit Subscription**) and add, under `spec`:
+
+   ```yaml
+   config:
+     env:
+       - name: DXCLIENT_ACCEPT_LICENSE
+         value: "true"
+   ```
+
+Or create the Subscription directly with `oc apply` (the operator is then installed with the licence accepted from the start):
+
+```yaml
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: dx-delivery-operator
+  namespace: openshift-operators
+spec:
+  channel: alpha
+  name: dx-delivery-operator
+  source: community-operators
+  sourceNamespace: openshift-marketplace
+  config:
+    env:
+      - name: DXCLIENT_ACCEPT_LICENSE
+        value: "true"
+```
 
 ### Install from OperatorHub.io
 

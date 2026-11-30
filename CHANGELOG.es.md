@@ -6,6 +6,10 @@ Para volver a una versión anterior: `helm upgrade dxop oci://ghcr.io/europesip/
 desde la 0.13.0, `oci://ghcr.io/europesip/charts/hcl-dx-scriptapp-operator` para la 0.12.x y anteriores
 (la 0.3.0 renombró los recursos: mira sus notas).
 
+## Sin publicar
+
+- Documentación: el operador está publicado en el catálogo comunitario de OpenShift (community-operators-prod#12110, aceptada el 30-nov-2026); pasos de instalación desde la consola de OpenShift y con una Subscription (`docs/openshift.es.md`).
+
 ## 0.17.1 · 2026-11-28 · Ficha en Artifact Hub y catálogos (sin cambios en el operador)
 
 El mismo código del operador que la 0.17.0: esta versión publica los metadatos del chart en Artifact Hub (los lee de

@@ -163,8 +163,9 @@ spec:
 **From Artifact Hub.** Open the package page, press *Install* and copy the command: it is the same chart as in the
 quick start, published by the verified publisher EUROPESIP. Press *Subscribe* (bell icon) to be told about new versions.
 
-The OpenShift community catalog (OperatorHub inside the OpenShift console) is in review:
-[OpenShift and other platforms](docs/openshift.md#operatorhub-olm-bundle).
+**From the OpenShift console.** The operator is in the OpenShift community catalog (OperatorHub inside the
+OpenShift console): search for *DX Delivery Operator* and install it, then accept the DXClient licence in the
+Subscription. Steps: [OpenShift and other platforms](docs/openshift.md#install-from-the-openshift-console).
 
 ## See it working
 
@@ -237,7 +238,7 @@ The Helm chart is still a good choice for a single application installed once. T
 |---|---|
 | **DX** | DX Compose (default, tested on CF239); [DX Core](docs/dx-core.md) (`runtime: core`); traditional DX on WebSphere as source or target of exports and imports |
 | **Kubernetes** | 1.28+; tested on k3s. The same chart runs on **OpenShift** (`restricted-v2`, no fixed UID, OpenShift service CA) without extra values, but it **has not been tested on OpenShift yet**: [OpenShift and other platforms](docs/openshift.md) |
-| **Install** | Helm chart `oci://ghcr.io/europesip/charts/dx-delivery-operator`; an OLM bundle generated from it (`make bundle`) is published on [OperatorHub.io](https://operatorhub.io/operator/dx-delivery-operator) and the chart on [Artifact Hub](https://artifacthub.io/packages/helm/dx-delivery-operator/dx-delivery-operator) ([which one to use](#install-from-a-catalog-operatorhubio-or-artifact-hub)); the OpenShift community catalog submission is in review ([details](docs/openshift.md#operatorhub-olm-bundle)) |
+| **Install** | Helm chart `oci://ghcr.io/europesip/charts/dx-delivery-operator`; an OLM bundle generated from it (`make bundle`) is published on [OperatorHub.io](https://operatorhub.io/operator/dx-delivery-operator) and the chart on [Artifact Hub](https://artifacthub.io/packages/helm/dx-delivery-operator/dx-delivery-operator) ([which one to use](#install-from-a-catalog-operatorhubio-or-artifact-hub)); and in the OpenShift community catalog ([details](docs/openshift.md#operatorhub-olm-bundle)) |
 | **Databases** (`DXDatabase`) | PostgreSQL, Oracle, SQL Server (existing servers) |
 
 ## Documentation
