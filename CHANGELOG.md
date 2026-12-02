@@ -6,6 +6,23 @@ To go back to an earlier release: `helm upgrade dxop oci://ghcr.io/europesip/cha
 for 0.13.0 and later, `oci://ghcr.io/europesip/charts/hcl-dx-scriptapp-operator` for 0.12.x and earlier
 (0.3.0 renamed the resources: see its notes).
 
+## Unreleased
+
+**Names from DX titles keep their letters** (#87, twin of DX Transfer Studio issue #12):
+- DX Core, `DXWCMLibraryImport` through DXConnect: the folder of each library in the archive lost every upper-case
+  letter (*Web Content* → `-eb-ontent`, the characters were replaced before lowercasing). It is now the title as a
+  slug: lower case, transliterated to ASCII (*Intranet ÓRBITA* → `intranet-orbita`, *Ñandú Café* → `nandu-cafe`,
+  *Straße* → `strasse`); `library-<n>` for a title with nothing left, and a `-2`, `-3`… suffix so two libraries never
+  share a folder.
+- `DXExport` theme files: `themes/theme-<slug>.xml` and `-webdav.zip` use the same transliterated slug
+  (`custom.portal.theme.Intranet ÓRBITA` → `theme-intranet-orbita…`, it was `theme-intranet-rbita…`). ASCII names are
+  unchanged.
+- `DXTheme` finds the WebDAV zip of a bundle under the new name and, for bundles already in a registry, under the
+  names of the old rule (with and without the dashes at the ends).
+- One helper, `internal/names` (Unicode NFKD without the accents, plus ß → ss, æ → ae, œ → oe, ø → o, đ/ð → d,
+  ł → l, þ → th…), the twin of `internal/engine/slug.go` of DX Transfer Studio; both repositories test it with the
+  same `slug-vectors.json`.
+
 ## 0.17.2 · 2026-12-02 · Catalog page, samples and docs for new users (no new operator feature)
 
 Same operator behaviour as 0.17.1 (only the DXClient licence error message names both ways to accept it). This release

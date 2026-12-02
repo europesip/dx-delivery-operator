@@ -16,6 +16,7 @@ import (
 
 	dxv1 "github.com/europesip/dx-delivery-operator/api/v1alpha1"
 	"github.com/europesip/dx-delivery-operator/internal/dx"
+	"github.com/europesip/dx-delivery-operator/internal/names"
 	"github.com/europesip/dx-delivery-operator/internal/source"
 	"github.com/europesip/dx-delivery-operator/internal/wcmexport"
 )
@@ -179,18 +180,25 @@ func dxConnectToZip(ctx context.Context, tarPath, zipPath string) (int64, error)
 }
 
 // dxConnectTar packs libraries of an export for DXConnect import-wcm-data: WCM_Library-<time>/<library>/<JCR export>,
-// one folder per library, as a plain tar named .tar.gz (the form DXConnect itself exports).
+// one folder per library, as a plain tar named .tar.gz (the form DXConnect itself exports). The folder of a library is
+// names.LibraryFolders of its title ("Web Content" -> web-content, issue #87; before, the upper-case letters were lost:
+// "-eb-ontent"). DX Transfer Studio packs the same archive with the same names (internal/engine/import.go).
 func dxConnectTar(exp *wcmexport.Export, libs []wcmexport.Library, work string) (string, error) {
 	stamp := time.Now().UTC().Format("02012006150405")
 	stage := filepath.Join(work, "dxconnect-stage")
 	_ = os.RemoveAll(stage)
 	defer os.RemoveAll(stage) //nolint:errcheck
+	titles := make([]string, len(libs))
+	for i, l := range libs {
+		titles[i] = l.Title
+	}
+	folders := names.LibraryFolders(titles)
 	for i, l := range libs {
 		z := filepath.Join(work, fmt.Sprintf("dxconnect-lib-%02d.zip", i))
 		if _, err := exp.WriteZip([]wcmexport.Library{l}, z); err != nil {
 			return "", err
 		}
-		dir := filepath.Join(stage, "WCM_Library-"+stamp, strings.ToLower(unsafeChars.ReplaceAllString(l.Title, "-")))
+		dir := filepath.Join(stage, "WCM_Library-"+stamp, folders[i])
 		_, err := source.ExtractArchive(z, dir)
 		_ = os.Remove(z)
 		if err != nil {

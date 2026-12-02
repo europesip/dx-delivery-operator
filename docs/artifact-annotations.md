@@ -65,6 +65,8 @@ The same data is in `EXPORT-INFO.txt`. Never passwords in any annotation or file
 - **`theme`** (0.12.0): the same as the themes of a site bundle. With the operator: a `DXTheme` with
   `registration: FilesOnly` whose `source` holds the unzipped `themes/theme-<slug>-webdav.zip`, then a `DXXMLAccess`
   with `themes/theme-<slug>.xml` (keeps its object IDs and skins). DX Transfer Studio imports it in one step.
+  `<slug>`: the unique name without `custom.portal.theme.`, lower case and transliterated (`Intranet ÓRBITA` →
+  `intranet-orbita`, #87); older bundles without transliteration (`intranet-rbita`) are still found by `DXTheme`.
 - **`app`** (#50): recognised (kind, folder, annotations), not imported by the operator yet. Script Applications:
   `DXScriptApplication` with the zip as source; portlets: `DXXMLAccess` with `portlets/<slug>.xml` once the WAR is
   deployed (DX Core). On DX Compose custom JSR 168/286 portlets need HCL's Java Transition Module: warn before

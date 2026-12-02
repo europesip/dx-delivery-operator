@@ -25,6 +25,7 @@ import (
 
 	dxv1 "github.com/europesip/dx-delivery-operator/api/v1alpha1"
 	"github.com/europesip/dx-delivery-operator/internal/dx"
+	"github.com/europesip/dx-delivery-operator/internal/names"
 	"github.com/europesip/dx-delivery-operator/internal/source"
 )
 
@@ -345,8 +346,34 @@ func (r *DXThemeReconciler) SetupWithManager(mgr ctrl.Manager) error {
 		Complete(r)
 }
 
+// themeSlug names the theme files of a bundle (themes/theme-<slug>.xml, themes/theme-<slug>-webdav.zip): the unique
+// name without custom.portal.theme., transliterated like every name from a DX title (issue #87):
+// "custom.portal.theme.Intranet ÓRBITA" -> intranet-orbita. DX Transfer Studio writes the same names (themeSlug in its
+// internal/engine/bundle.go, on the twin of internal/names).
+func themeSlug(uniqueName string) string {
+	return names.Slug(strings.TrimPrefix(strings.TrimSpace(uniqueName), "custom.portal.theme."))
+}
+
+// themeZipNames: the names under which the WebDAV zip of a theme can be in a bundle, newest rule first. Bundles made
+// before issue #87 used the old rule (lower case, [^a-z0-9-]+ -> "-", no transliteration): "intranet-rbita" for
+// "Intranet ÓRBITA"; the operator did not trim the dashes at the ends, DX Transfer Studio did. Artifacts already in a
+// registry keep working.
+func themeZipNames(uniqueName string) []string {
+	oldOperator := unsafeChars.ReplaceAllString(strings.ToLower(strings.TrimPrefix(strings.TrimSpace(uniqueName), "custom.portal.theme.")), "-")
+	var out []string
+	seen := map[string]bool{}
+	for _, s := range []string{themeSlug(uniqueName), oldOperator, strings.Trim(oldOperator, "-")} {
+		if f := "theme-" + s + "-webdav.zip"; !seen[f] {
+			seen[f] = true
+			out = append(out, f)
+		}
+	}
+	return out
+}
+
 // webdavZip finds the WebDAV folder of a theme in a DXExport bundle: themes/theme-<name>-webdav.zip. With several
-// themes in the bundle, the one of this unique name (custom.portal.theme.<name>); "" when the source is not a bundle.
+// themes in the bundle, the one of this unique name (custom.portal.theme.<name>), under the current name or the name of
+// the old rule (themeZipNames); "" when the source is not a bundle.
 func webdavZip(dir, uniqueName string) string {
 	var found []string
 	_ = filepath.WalkDir(dir, func(p string, d os.DirEntry, err error) error {
@@ -358,10 +385,11 @@ func webdavZip(dir, uniqueName string) string {
 	if len(found) == 1 {
 		return found[0]
 	}
-	want := "theme-" + unsafeChars.ReplaceAllString(strings.ToLower(strings.TrimPrefix(uniqueName, "custom.portal.theme.")), "-") + "-webdav.zip"
-	for _, f := range found {
-		if filepath.Base(f) == want {
-			return f
+	for _, want := range themeZipNames(uniqueName) {
+		for _, f := range found {
+			if filepath.Base(f) == want {
+				return f
+			}
 		}
 	}
 	return ""

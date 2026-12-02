@@ -275,7 +275,7 @@ func (r *DXExportReconciler) export(ctx context.Context, o *dxv1.DXExport, conn 
 		if !ok {
 			return fatal(reasonExportFailed, "the theme %s is not in %s; nothing was exported", un, where)
 		}
-		slug := unsafeChars.ReplaceAllString(strings.ToLower(strings.TrimPrefix(un, "custom.portal.theme.")), "-")
+		slug := themeSlug(un)
 		xmlTitle := "themes/theme-" + slug + ".xml"
 		xp := filepath.Join(work, filepath.FromSlash(xmlTitle))
 		if err := os.MkdirAll(filepath.Dir(xp), 0o700); err != nil {
@@ -623,7 +623,7 @@ func importSteps(o *dxv1.DXExport, pages bool, titles []string) []bundleStep {
 func themeSteps(themes []dxv1.DXExportedTheme) []bundleStep {
 	var steps []bundleStep
 	for _, t := range themes {
-		slug := unsafeChars.ReplaceAllString(strings.ToLower(strings.TrimPrefix(t.UniqueName, "custom.portal.theme.")), "-")
+		slug := themeSlug(t.UniqueName)
 		files := ""
 		if t.Folder != "" {
 			files = "upload themes/theme-" + slug + "-webdav.zip, unzipped, to the WebDAV folder fs-type1/themes/" + t.Folder + "/, then "

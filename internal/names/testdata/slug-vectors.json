@@ -1,0 +1,27 @@
+{
+  "_comment": "Shared test vectors of the name slug. TWIN FILE: identical in DX Transfer Studio (internal/engine/testdata/slug-vectors.json, used by the Go tests and web/src/slug.test.js) and in the DX Delivery Operator (internal/names/testdata/slug-vectors.json). Change both together.",
+  "slug": [
+    ["Web Content", "web-content"],
+    ["Intranet ÓRBITA", "intranet-orbita"],
+    ["Ñandú Café", "nandu-cafe"],
+    ["Straße", "strasse"],
+    ["Ærøskøbing Œuvre", "aeroskobing-oeuvre"],
+    ["Łódź Đakovo", "lodz-dakovo"],
+    ["Façade Über Ångström", "facade-uber-angstrom"],
+    ["São João / Coração", "sao-joao-coracao"],
+    ["ﬁnanzas ²", "finanzas-2"],
+    ["  ¿Qué tal?  ¡Olé!  ", "que-tal-ole"],
+    ["Web Content__2026 (copia)", "web-content-2026-copia"],
+    ["Web--Content", "web--content"],
+    ["Портал intranet", "intranet"],
+    ["日本 site", "site"]
+  ],
+  "asciiUnchanged": ["ACME", "EuropeSip web", "web-content", "core-demo", "Tema Jordi", "My_Library 2026!", "--x--", "a.b.c", "wcm/demo", "  spaced   out  "],
+  "empty": ["", "   ", "!!!", "---", "¿?¡!", "日本"],
+  "libraryFolders": [
+    [["Web Content"], ["web-content"]],
+    [["Intranet ÓRBITA", "Ñandú Café"], ["intranet-orbita", "nandu-cafe"]],
+    [["Web Content", "web content", "WEB CONTENT"], ["web-content", "web-content-2", "web-content-3"]],
+    [["日本", "!!!", "Site"], ["library-1", "library-2", "site"]]
+  ]
+}
