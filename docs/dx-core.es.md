@@ -57,7 +57,10 @@ Son las llamadas de DXClient 239 `wcm-library-export` / `wcm-library-import`
 - **Exportar**: DXConnect devuelve un tar (con nombre `.tar.gz`, pero sin comprimir) con una carpeta por librería
   (`WCM_Library-<hora>/<librería>/<exportación JCR>`). El operador las junta en su zip habitual: una exportación JCR en
   la raíz, igual que el módulo de datos de DX Compose. Así lo exportado de DX Core se importa en DX Compose y al revés.
-- **Importar**: el operador empaqueta cada bloque como lo espera DXConnect (el mismo tar, una carpeta por librería). Un
+- **Importar**: el operador empaqueta cada bloque como lo espera DXConnect (el mismo tar, una carpeta por librería). La
+  carpeta de una librería es su título como slug: minúsculas, acentos transliterados, los demás caracteres como guiones
+  (*Web Content* → `web-content`, *Intranet ÓRBITA* → `intranet-orbita`; `library-<n>` si no queda nada, `-2`… si dos
+  títulos dan el mismo nombre). Antes de #87 se perdían las mayúsculas (`-eb-ontent`). Un
   zip plano lo rechaza DXConnect (`…/wcm/ilwwcm/system/import (No such file or directory)`, medido).
 - **En una máquina virtual** DXConnect corre en el servidor del Config Wizard (`cw_profile`, puerto 10202). Si está
   parado, contesta el portal con una página HTML y el operador lo dice; entonces se exportan las librerías con
@@ -70,6 +73,11 @@ Son las llamadas de DXClient 239 `wcm-library-export` / `wcm-library-import`
 `hcl.*`, `wp.*`) no se incluyen: están en todos los DX. El XML se limpia para importarlo (medido CF230 → CF239): se
 quitan los `localedata` con idioma vacío (NullPointerException al importar) y el `<skin action="locate">` repetido
 (EJPXA0140E, objectid duplicado).
+
+`<nombre>` es el nombre único sin `custom.portal.theme.`, como slug: minúsculas, acentos transliterados, los demás
+caracteres como guiones (`custom.portal.theme.Intranet ÓRBITA` → `theme-intranet-orbita.xml`), la misma regla que DX
+Transfer Studio. Los paquetes hechos antes de #87 los nombraban sin transliterar (`theme-intranet-rbita…`): `DXTheme`
+encuentra el zip WebDAV con los dos nombres.
 
 Los portlets clonados (`<portlet>.$cloned.<id>`, por ejemplo un Web Content Viewer copiado con su propia configuración)
 no existen en otro portal: la exportación mete ahora sus definiciones en `xmlaccess/01-pages.xml`, y las páginas se

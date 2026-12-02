@@ -57,7 +57,10 @@ The calls are the ones of DXClient 239 `wcm-library-export` / `wcm-library-impor
   (`WCM_Library-<time>/<library>/<JCR export>`). The operator merges them into its usual zip: one JCR export at the
   root, the same as the WCM data module of DX Compose. So an export of DX Core imports into DX Compose and the other way
   round.
-- **Import**: the operator packs each chunk as DXConnect expects it (the same tar, one folder per library). A flat zip
+- **Import**: the operator packs each chunk as DXConnect expects it (the same tar, one folder per library). The folder
+  of a library is its title as a slug: lower case, accents transliterated, other characters as dashes (*Web Content*
+  → `web-content`, *Intranet ÓRBITA* → `intranet-orbita`; `library-<n>` when nothing is left, `-2`… when two titles
+  give the same name). Before #87 the upper-case letters were lost (`-eb-ontent`). A flat zip
   is rejected by DXConnect (`…/wcm/ilwwcm/system/import (No such file or directory)`, measured).
 - **On a VM** DXConnect runs in the Config Wizard server (`cw_profile`, port 10202). If it is stopped, the portal answers
   with an HTML page and the operator says so; export the libraries with ConfigEngine on the server instead.
@@ -69,6 +72,11 @@ The calls are the ones of DXClient 239 `wcm-library-export` / `wcm-library-impor
 `hcl.*`, `wp.*`) are left out: they are in every DX. The XML is cleaned for the import (measured CF230 → CF239):
 empty-locale `localedata` (NullPointerException on import) and the repeated `<skin action="locate">` (EJPXA0140E
 duplicate objectid) are removed.
+
+`<name>` is the unique name without `custom.portal.theme.`, as a slug: lower case, accents transliterated, other
+characters as dashes (`custom.portal.theme.Intranet ÓRBITA` → `theme-intranet-orbita.xml`), the same rule as DX
+Transfer Studio. Bundles made before #87 named them without transliterating (`theme-intranet-rbita…`): `DXTheme` finds
+the WebDAV zip under both names.
 
 Cloned portlets (`<portlet>.$cloned.<id>`, for example a Web Content Viewer copied with its own settings) do not exist
 in another portal: the export now puts their definitions into `xmlaccess/01-pages.xml`, so the pages import.

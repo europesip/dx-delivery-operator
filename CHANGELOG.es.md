@@ -6,6 +6,23 @@ Para volver a una versión anterior: `helm upgrade dxop oci://ghcr.io/europesip/
 desde la 0.13.0, `oci://ghcr.io/europesip/charts/hcl-dx-scriptapp-operator` para la 0.12.x y anteriores
 (la 0.3.0 renombró los recursos: mira sus notas).
 
+## Sin publicar
+
+**Los nombres sacados de títulos de DX conservan sus letras** (#87, gemela de la issue #12 de DX Transfer Studio):
+- DX Core, `DXWCMLibraryImport` por DXConnect: la carpeta de cada librería en el archivo perdía todas las mayúsculas
+  (*Web Content* → `-eb-ontent`, se sustituían los caracteres antes de pasar a minúsculas). Ahora es el título como
+  slug: minúsculas, transliterado a ASCII (*Intranet ÓRBITA* → `intranet-orbita`, *Ñandú Café* → `nandu-cafe`,
+  *Straße* → `strasse`); `library-<n>` para un título en el que no queda nada, y un sufijo `-2`, `-3`… para que dos
+  librerías nunca compartan carpeta.
+- Ficheros de temas de `DXExport`: `themes/theme-<slug>.xml` y `-webdav.zip` usan el mismo slug transliterado
+  (`custom.portal.theme.Intranet ÓRBITA` → `theme-intranet-orbita…`, antes `theme-intranet-rbita…`). Los nombres en
+  ASCII no cambian.
+- `DXTheme` encuentra el zip WebDAV de un paquete con el nombre nuevo y, para los paquetes que ya están en un registro,
+  con los nombres de la regla antigua (con y sin los guiones de los extremos).
+- Un solo helper, `internal/names` (Unicode NFKD sin los acentos, más ß → ss, æ → ae, œ → oe, ø → o, đ/ð → d,
+  ł → l, þ → th…), gemelo de `internal/engine/slug.go` de DX Transfer Studio; los dos repositorios lo prueban con el
+  mismo `slug-vectors.json`.
+
 ## 0.17.2 · 2026-12-02 · Página del catálogo, ejemplos y documentación para usuarios nuevos (sin funciones nuevas en el operador)
 
 El operador se comporta igual que en la 0.17.1 (solo el mensaje de error de la licencia de DXClient nombra las dos

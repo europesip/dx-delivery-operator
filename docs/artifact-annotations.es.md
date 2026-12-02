@@ -50,6 +50,8 @@ Cada artefacto que sube el operador (exportaciones WCM de `DXWCMLibraryExport`, 
 - **`theme`** (0.12.0): igual que los temas de un paquete de sitio. Con el operador: un `DXTheme` con
   `registration: FilesOnly` cuyo `source` lleva descomprimido `themes/theme-<slug>-webdav.zip`, y después un
   `DXXMLAccess` con `themes/theme-<slug>.xml` (conserva sus IDs y skins). DX Transfer Studio lo importa en un paso.
+  `<slug>`: el nombre único sin `custom.portal.theme.`, en minúsculas y transliterado (`Intranet ÓRBITA` →
+  `intranet-orbita`, #87); `DXTheme` sigue encontrando los paquetes antiguos sin transliterar (`intranet-rbita`).
 - **`app`** (#50): se reconoce (tipo, carpeta, anotaciones), el operador aún no lo importa. Script Applications:
   `DXScriptApplication` con el zip como origen; portlets: `DXXMLAccess` con `portlets/<slug>.xml` una vez desplegado
   el WAR (DX Core). En DX Compose los portlets propios JSR 168/286 necesitan el Java Transition Module de HCL: avisar
