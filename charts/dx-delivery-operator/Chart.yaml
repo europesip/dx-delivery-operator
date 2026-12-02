@@ -8,8 +8,8 @@ description: >-
   of their backend, moves WCM libraries, themes, pages and portal bundles between portals, and keeps everything
   as declared (drift correction). Not an HCL product.
 type: application
-version: 0.17.2
-appVersion: "0.17.2"
+version: 0.17.3
+appVersion: "0.17.3"
 home: https://github.com/europesip/dx-delivery-operator
 icon: https://raw.githubusercontent.com/europesip/dx-delivery-operator/main/docs/images/europesip-icon.svg
 sources: [https://github.com/europesip/dx-delivery-operator]
@@ -39,30 +39,25 @@ annotations:
   # Images of this chart version (update with every release, like appVersion)
   artifacthub.io/images: |
     - name: manager
-      image: ghcr.io/europesip/dx-delivery-operator:0.17.2
+      image: ghcr.io/europesip/dx-delivery-operator:0.17.3
       platforms:
         - linux/amd64
     - name: dx-extensions-init
-      image: ghcr.io/europesip/dx-delivery-operator/dx-extensions-init:0.17.2
+      image: ghcr.io/europesip/dx-delivery-operator/dx-extensions-init:0.17.3
       platforms:
         - linux/amd64
   # Changes of this chart version, from CHANGELOG.md (replace with every release)
   artifacthub.io/changes: |
     - kind: fixed
-      description: "OLM bundle: full CRD descriptions, correct sources (image, ConfigMap, URL), generic examples that work on a fresh install, more links"
+      description: "DX Core: DXWCMLibraryImport names the folder of each library in the DXConnect archive after its title as a slug (Web Content -> web-content, it was -eb-ontent); library-<n> fallback and -2 suffix on collisions"
       links:
-        - name: Issue 85
-          url: https://github.com/europesip/dx-delivery-operator/issues/85
-    - kind: changed
-      description: "Samples 04 and 14 and the API docs without internal names; the deprecated alias hcl-dx-scriptapp-operator is no longer published"
+        - name: Issue 87
+          url: https://github.com/europesip/dx-delivery-operator/issues/87
+    - kind: fixed
+      description: "DXExport theme files and names from DX titles keep accented letters as plain letters (Intranet ÓRBITA -> intranet-orbita); DXTheme also finds the WebDAV zip under the old names"
       links:
-        - name: Issue 85
-          url: https://github.com/europesip/dx-delivery-operator/issues/85
-    - kind: added
-      description: "Docs for new users: runnable quick start, troubleshooting, uninstall, SECURITY.md, CONTRIBUTING.md"
-      links:
-        - name: Issue 83
-          url: https://github.com/europesip/dx-delivery-operator/issues/83
+        - name: Issue 87
+          url: https://github.com/europesip/dx-delivery-operator/issues/87
   artifacthub.io/crds: |
     - kind: DXConnection
       version: v1alpha1
