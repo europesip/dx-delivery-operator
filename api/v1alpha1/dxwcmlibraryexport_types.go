@@ -28,7 +28,7 @@ const (
 
 // WCMExportDestination is where the export goes: an OCI artifact in a registry.
 type WCMExportDestination struct {
-	// Image: reference of the artifact, for example harbor.example.com/project/wcm/orbita-20261119:1. It holds the
+	// Image: reference of the artifact, for example harbor.example.com/project/wcm/my-library-20261119:1. It holds the
 	// zip of the export (wcm-export-<name>.zip) and EXPORT-INFO.txt, and DXWCMLibraryImport reads it as an image
 	// source.
 	// +kubebuilder:validation:MinLength=1

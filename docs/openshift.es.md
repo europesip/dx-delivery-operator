@@ -92,9 +92,15 @@ Se valida con `bin/operator-sdk bundle validate bundle/<versión> --select-optio
 
 ### Dónde está publicado
 
-- **OperatorHub.io**: publicado, [https://operatorhub.io/operator/dx-delivery-operator](https://operatorhub.io/operator/dx-delivery-operator) (primera versión 0.15.0, ahora 0.17.0, canal `alpha`).
+- **OperatorHub.io**: publicado, [https://operatorhub.io/operator/dx-delivery-operator](https://operatorhub.io/operator/dx-delivery-operator) (primera versión 0.15.0, después 0.17.0, canal `alpha`).
 - **Catálogo comunitario de OpenShift** (el OperatorHub que trae OpenShift, catálogos v4.16 a v4.22): **publicado**
   desde el 30-nov-2026 con la 0.17.0 ([community-operators-prod#12110](https://github.com/redhat-openshift-ecosystem/community-operators-prod/pull/12110)), fuente de catálogo `community-operators`.
+- **Cada versión** (desde la 0.17.2) se envía a los dos catálogos justo después de su etiqueta, con una pull request
+  que añade `operators/dx-delivery-operator/<versión>` (el contenido de `bundle/<versión>/`); un catálogo muestra la
+  versión nueva cuando se acepta su pull request. La 0.17.2 corrige lo que enseña la página del catálogo: las
+  descripciones completas de las CRD, los orígenes reales de una Script Application (imagen OCI, ConfigMap o URL),
+  ejemplos sacados de los samples y enlaces a la guía de primeros pasos, las issues, Artifact Hub y el vídeo de las
+  extensiones Java.
 
 ### Instalar desde la consola de OpenShift
 

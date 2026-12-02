@@ -75,7 +75,7 @@ las imágenes son públicos.
    ([más abajo](#instalar-desde-un-catálogo-operatorhubio-o-artifact-hub)).
 
    ```bash
-   helm upgrade --install dxop oci://ghcr.io/europesip/charts/dx-delivery-operator --version 0.17.1 \
+   helm upgrade --install dxop oci://ghcr.io/europesip/charts/dx-delivery-operator --version 0.17.2 \
      -n dxop-system --create-namespace --set dxclient.acceptLicense=true
    ```
 
@@ -346,7 +346,7 @@ make bundle                                       # el bundle de OLM, a partir d
 ```
 
 Para ejecutarlo fuera de un contenedor, extrae `/dxclient` de la imagen de DXClient (`crane export ... | tar -x
-dxclient`) y usa Node.js 24. Cambió de nombre en la 0.13.0 (hasta la 0.12.x era *HCL DX Script Application operator*;
+dxclient`) y usa Node.js 24. Cambió de nombre en la 0.13.0 (hasta la 0.12.x era `hcl-dx-scriptapp-operator`;
 la API es la misma): [actualizar desde la 0.12.x](CHANGELOG.es.md#0130--2026-11-23).
 
 ## Licencia

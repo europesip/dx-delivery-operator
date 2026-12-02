@@ -320,7 +320,7 @@ Short names: `dxdb`
 | `deletionPolicy` | Retain \| Delete | `Retain` | DeletionPolicy: Retain (default) keeps the database and the user when the resource is deleted; Delete drops them (the data is lost). |
 | `engine` | PostgreSQL \| Oracle \| SQLServer | `PostgreSQL` | Engine of the server: PostgreSQL (default), Oracle or SQLServer. |
 | `extensions` | []string |  | Extensions (PostgreSQL only) to create in the database, for example [pgcrypto, vector]. |
-| `host` | string (required) |  | Host of the database server, for example dx-pg-rw.dx-shared.svc.cluster.local. |
+| `host` | string (required) |  | Host of the database server, for example postgres.databases.svc. |
 | `oracle` | object |  | Oracle settings (required with engine Oracle). |
 | `oracle.service` | string (required) |  | Service name of the pluggable database to connect to, for example FREEPDB1 or ORCLPDB1. |
 | `oracle.tablespace` | string | `USERS` | Tablespace for the quota of the user (default USERS). |
@@ -469,7 +469,7 @@ Short names: `dxwcmexport`
 | `destination` | object (required) |  | Destination of the export. |
 | `destination.attributes` | object |  | Attributes: free key/value labels of the artifact, written as manifest annotations com.europesip.dx.attr.<key> next to the standard ones (docs/artifact-annotations.md), so artifacts can be listed and filtered by them later. Keys: lowercase letters, digits, dots and dashes (at most 63); values at most 256 characters. |
 | `destination.authors` | string |  | Authors: who exports it (annotations org.opencontainers.image.authors and com.europesip.dx.requested-by). Default: the annotation dx.europesip.com/changed-by of the resource. |
-| `destination.image` | string (required) |  | Image: reference of the artifact, for example harbor.example.com/project/wcm/orbita-20261119:1. It holds the zip of the export (wcm-export-<name>.zip) and EXPORT-INFO.txt, and DXWCMLibraryImport reads it as an image source. |
+| `destination.image` | string (required) |  | Image: reference of the artifact, for example harbor.example.com/project/wcm/my-library-20261119:1. It holds the zip of the export (wcm-export-<name>.zip) and EXPORT-INFO.txt, and DXWCMLibraryImport reads it as an image source. |
 | `destination.pushSecrets` | []object |  | PushSecrets: Secrets of type kubernetes.io/dockerconfigjson with push rights on the repository. |
 | `destination.pushSecrets[].name` | string (required) |  | Name of the object. |
 | `destination.reason` | string |  | Reason: why it is exported (annotation com.europesip.dx.reason and EXPORT-INFO.txt). Default: the annotation dx.europesip.com/reason of the resource (Backstage writes it), then the attribute reason. |
@@ -523,7 +523,7 @@ Short names: `dxexport`
 | `destination` | object (required) |  | Destination: the OCI artifact (the "DX bundle"), its push secrets and attributes. |
 | `destination.attributes` | object |  | Attributes: free key/value labels of the artifact, written as manifest annotations com.europesip.dx.attr.<key> next to the standard ones (docs/artifact-annotations.md), so artifacts can be listed and filtered by them later. Keys: lowercase letters, digits, dots and dashes (at most 63); values at most 256 characters. |
 | `destination.authors` | string |  | Authors: who exports it (annotations org.opencontainers.image.authors and com.europesip.dx.requested-by). Default: the annotation dx.europesip.com/changed-by of the resource. |
-| `destination.image` | string (required) |  | Image: reference of the artifact, for example harbor.example.com/project/wcm/orbita-20261119:1. It holds the zip of the export (wcm-export-<name>.zip) and EXPORT-INFO.txt, and DXWCMLibraryImport reads it as an image source. |
+| `destination.image` | string (required) |  | Image: reference of the artifact, for example harbor.example.com/project/wcm/my-library-20261119:1. It holds the zip of the export (wcm-export-<name>.zip) and EXPORT-INFO.txt, and DXWCMLibraryImport reads it as an image source. |
 | `destination.pushSecrets` | []object |  | PushSecrets: Secrets of type kubernetes.io/dockerconfigjson with push rights on the repository. |
 | `destination.pushSecrets[].name` | string (required) |  | Name of the object. |
 | `destination.reason` | string |  | Reason: why it is exported (annotation com.europesip.dx.reason and EXPORT-INFO.txt). Default: the annotation dx.europesip.com/reason of the resource (Backstage writes it), then the attribute reason. |
@@ -531,7 +531,7 @@ Short names: `dxexport`
 | `parts.libraries` | []string |  | Libraries: titles of WCM libraries to export with the WCM data module (wcm/wcm-export-<name>.zip, with Portal Site when portalSite is set). |
 | `parts.pages` | []object |  | Pages: XMLAccess export of these pages (layout, portlets, properties, access, friendly URLs, the WCM content mapping of managed pages), as one request importable into another portal (xmlaccess/01-pages.xml). |
 | `parts.pages[].descendants` | boolean | `True` | Descendants: also every page under it (export-descendants). Default true. |
-| `parts.pages[].uniqueName` | string (required) |  | UniqueName of the page in DX (for example orbita-site). |
+| `parts.pages[].uniqueName` | string (required) |  | UniqueName of the page in DX (for example my-site). |
 | `parts.portalSite` | boolean |  | PortalSite: also export the Portal Site library (the content of the managed pages), with the WCM data module. Imported after the pages. |
 | `parts.themes` | []string |  | Themes: unique names of themes to export: for each one its registration with its skins (XMLAccess, an update request: themes/theme-<name>.xml) and its WebDAV folder (themes/theme-<name>-webdav.zip). Imported first: the pages refer to their themes and skins. |
 | `suspend` | boolean |  | Suspend stops the reconciliation. |

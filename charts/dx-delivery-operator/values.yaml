@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 EUROPESIP
-# DX Delivery Operator (formerly HCL DX Script Application operator)
+# DX Delivery Operator (formerly hcl-dx-scriptapp-operator)
 
 # Resource names: by default <release>-dx-delivery-operator. An install made with 0.12.x or earlier (chart
 # hcl-dx-scriptapp-operator) can keep its resource names with nameOverride: hcl-dx-scriptapp-operator.

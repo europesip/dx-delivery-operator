@@ -69,7 +69,7 @@ public.
    ([Getting started](getting-started.md)).
 
    ```bash
-   helm upgrade --install dxop oci://ghcr.io/europesip/charts/dx-delivery-operator --version 0.17.1 \
+   helm upgrade --install dxop oci://ghcr.io/europesip/charts/dx-delivery-operator --version 0.17.2 \
      -n dxop-system --create-namespace --set dxclient.acceptLicense=true
    ```
 

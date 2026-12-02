@@ -2,8 +2,8 @@
 # Copyright (c) 2026 EUROPESIP
 # Tests; the operator image (FROM HCL's public DXClient image) and the sample images on every push to main
 # (:main) and on tags vX.Y.Z (:X.Y.Z, :latest); the Helm chart on tags.
-# 0.13.x: the operator image and the chart are also published under the deprecated name hcl-dx-scriptapp-operator
-# (renamed to dx-delivery-operator in 0.13.0, issue #52); drop OLD_REGISTRY and the alias chart in 0.15.0.
+# The deprecated name hcl-dx-scriptapp-operator (image and alias chart, 0.13.0 to 0.17.1) is no longer published
+# since 0.17.2 (#85); the versions already pushed stay on ghcr.io.
 name: CI
 on:
   push:
@@ -15,7 +15,6 @@ permissions:
   packages: write
 env:
   REGISTRY: ghcr.io/europesip/dx-delivery-operator
-  OLD_REGISTRY: ghcr.io/europesip/hcl-dx-scriptapp-operator   # deprecated name, operator image only
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -38,10 +37,6 @@ jobs:
         run: |
           helm lint charts/dx-delivery-operator --set dxclient.acceptLicense=true
           ! helm template t charts/dx-delivery-operator >/dev/null 2>&1   # refuses without the licence
-          ./hack/alias-chart.sh
-          helm lint dist/alias/hcl-dx-scriptapp-operator --set dxclient.acceptLicense=true
-          # the alias keeps the 0.12.x resource names (helm upgrade dxop with the old chart name changes nothing)
-          helm template dxop dist/alias/hcl-dx-scriptapp-operator --set dxclient.acceptLicense=true | grep -q "name: dxop-hcl-dx-scriptapp-operator$"
           # OLM bundle (#63): generated from the chart, up to date and valid
           python3 -c "import yaml" 2>/dev/null || pip install pyyaml
           make bundle
@@ -68,9 +63,7 @@ jobs:
       - id: meta
         uses: docker/metadata-action@v5
         with:
-          images: |
-            ${{ env.REGISTRY }}${{ matrix.name }}
-            ${{ matrix.name == '' && env.OLD_REGISTRY || '' }}
+          images: ${{ env.REGISTRY }}${{ matrix.name }}
           tags: |
             type=ref,event=branch
             type=semver,pattern={{version}}
@@ -96,5 +89,3 @@ jobs:
           echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io -u "${{ github.actor }}" --password-stdin
           helm package charts/dx-delivery-operator
           helm push dx-delivery-operator-*.tgz oci://ghcr.io/europesip/charts
-          ./hack/alias-chart.sh && helm package dist/alias/hcl-dx-scriptapp-operator
-          helm push hcl-dx-scriptapp-operator-*.tgz oci://ghcr.io/europesip/charts   # deprecated alias (0.13.x)

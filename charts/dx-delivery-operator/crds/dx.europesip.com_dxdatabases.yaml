@@ -124,7 +124,7 @@ spec:
                   type: string
                 type: array
               host:
-                description: Host of the database server, for example dx-pg-rw.dx-shared.svc.cluster.local.
+                description: Host of the database server, for example postgres.databases.svc.
                 minLength: 1
                 type: string
               oracle:

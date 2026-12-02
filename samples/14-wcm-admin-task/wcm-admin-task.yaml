@@ -1,15 +1,15 @@
 # DXWCMAdminTask (#39): the member fixer of WCM in report mode (fix: false, the default) on one library. DX changes
-# nothing; the summary goes to status.libraries and DX's answer to the ConfigMap member-fixer-orbita-report. Read the
+# nothing; the summary goes to status.libraries and DX's answer to the ConfigMap member-fixer-my-library-report. Read the
 # report, then set fix: true (and the options you need) to apply the fixes: HCL warns they are not easy to undo.
-# Traditional DX: ConfigEngine.sh run-wcm-admin-task-member-fixer -Dlibrary="orbita" [-Dfix=true]
+# Traditional DX: ConfigEngine.sh run-wcm-admin-task-member-fixer -Dlibrary="my-library" [-Dfix=true]
 apiVersion: dx.europesip.com/v1alpha1
 kind: DXWCMAdminTask
 metadata:
-  name: member-fixer-orbita
+  name: member-fixer-my-library
 spec:
   connectionRef: { name: dx }
   task: MemberFixer
-  libraries: [orbita]
+  libraries: [my-library]   # the name of a WCM library of yours
   memberFixer:
     altDn: update        # nonexistent users/groups → the alternate DNs of MemberFixerModule.properties
     mismatchedId: update # users whose unique ID changed in the user repository
@@ -19,10 +19,10 @@ spec:
 apiVersion: dx.europesip.com/v1alpha1
 kind: DXWCMAdminTask
 metadata:
-  name: workflow-checker-orbita
+  name: workflow-checker-my-library
 spec:
   connectionRef: { name: dx }
   task: WorkflowControlChecker
-  libraries: [orbita]
+  libraries: [my-library]   # the name of a WCM library of yours
   workflowChecker:
     updateDocSecurity: true

@@ -13,11 +13,11 @@ metadata:
   name: dxop-visits
 spec:
   engine: PostgreSQL                              # PostgreSQL (default), Oracle or SQLServer
-  host: dx-pg-rw.dx-shared.svc.cluster.local     # your database server
-  dbAdminCredentialsSecret: { name: dx-pg-superuser }          # an administrator that can create users and databases
-  dbAdminCredentialsSecretNamespace: dx-shared   # where that Secret is (default: this namespace)
+  host: postgres.databases.svc                    # your database server (here: Service postgres in namespace databases)
+  dbAdminCredentialsSecret: { name: postgres-superuser }  # an administrator that can create users and databases
+  dbAdminCredentialsSecretNamespace: databases    # where that Secret is (default: this namespace)
   database: dxop_visits
-  outputSecretName: dxop-visits-db                      # written by the operator: username, password, uri, jdbcUrl...
+  outputSecretName: dxop-visits-db                # written by the operator: username, password, uri, jdbcUrl...
 ---
 apiVersion: apps/v1
 kind: Deployment
