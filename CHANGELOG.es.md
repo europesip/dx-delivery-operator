@@ -6,7 +6,36 @@ Para volver a una versión anterior: `helm upgrade dxop oci://ghcr.io/europesip/
 desde la 0.13.0, `oci://ghcr.io/europesip/charts/hcl-dx-scriptapp-operator` para la 0.12.x y anteriores
 (la 0.3.0 renombró los recursos: mira sus notas).
 
-## Sin publicar
+## 0.17.2 · 2026-12-02 · Página del catálogo, ejemplos y documentación para usuarios nuevos (sin funciones nuevas en el operador)
+
+El operador se comporta igual que en la 0.17.1 (solo el mensaje de error de la licencia de DXClient nombra las dos
+formas de aceptarla). Esta versión corrige lo que enseñan OperatorHub.io y la consola de OpenShift, e incluye la
+documentación para usuarios nuevos.
+
+**Bundle de OLM / página del catálogo** (#85):
+- Descripciones de las CRD: el primer párrafo entero (se cortaba en el primer salto de línea, "…created and kept by").
+- Descripción: los ficheros de una Script Application vienen de una imagen OCI, un ConfigMap o una URL (decía "un
+  repositorio Git"); la misma corrección en la lista de CRD de Artifact Hub del chart. Sección nueva *Examples* y el
+  vídeo de las extensiones Java en la sección *Java extensions*.
+- `alm-examples`: un conjunto genérico sacado de los ejemplos que funciona en una instalación nueva:
+  `DXScriptApplication` y `DXPage` `dxop-hello` (ejemplo 01, origen ConfigMap, en vez de la inexistente
+  `ghcr.io/acme/time-off`), `DXDamCollection` `dxop-brand` (ejemplo 03), `DXDatabase` en `postgres.databases.svc`
+  con el Secret `postgres-superuser` del namespace `databases`, `DXWCMAdminTask` sobre `my-library`.
+- Enlaces: guía de primeros pasos, GitHub, historial de versiones, issues, Artifact Hub y el vídeo
+  [Java portlets on HCL DX Compose without a custom image](https://youtu.be/bvTHifIU8nA). `minKubeVersion` 1.27.0,
+  como en la documentación.
+
+**Ejemplos y documentación de la API** (#85): los ejemplos 04 (base de datos del backend) y 14 (tarea de
+administración de WCM) y tres descripciones de campos de la API (`DXDatabase.host`, página de `DXExport`, imagen de
+`DXWCMLibraryExport`) usan nombres genéricos. 04 y 14 siguen fuera de `samples/kustomization.yaml` (necesitan un
+servidor PostgreSQL y una biblioteca de WCM propia).
+
+**Nombre y CI** (#85): "antes `hcl-dx-scriptapp-operator`" en el chart y el README (el nombre de nuestro producto no
+lleva "HCL"). CI ya no publica la imagen obsoleta `ghcr.io/europesip/hcl-dx-scriptapp-operator` ni el chart alias
+`hcl-dx-scriptapp-operator` (anunciado para la 0.15.0, se publicó hasta la 0.17.1); las versiones ya subidas siguen
+en ghcr.io, y `nameOverride` mantiene los nombres de recursos de la 0.12.x de una instalación antigua.
+
+**Documentación**:
 
 - Documentación y ejemplos para usuarios nuevos (#83): un inicio rápido que funciona, basado en el ejemplo 01
   (ConfigMap, sin registro), y una página nueva *Primeros pasos* con la instalación por Helm y por OLM, la salida

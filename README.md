@@ -75,7 +75,7 @@ public.
    ([below](#install-from-a-catalog-operatorhubio-or-artifact-hub)).
 
    ```bash
-   helm upgrade --install dxop oci://ghcr.io/europesip/charts/dx-delivery-operator --version 0.17.1 \
+   helm upgrade --install dxop oci://ghcr.io/europesip/charts/dx-delivery-operator --version 0.17.2 \
      -n dxop-system --create-namespace --set dxclient.acceptLicense=true
    ```
 
@@ -343,7 +343,7 @@ make bundle                                       # the OLM bundle, from the cha
 ```
 
 To run it outside a container, extract `/dxclient` from the DXClient image (`crane export ... | tar -x dxclient`) and
-use Node.js 24. Renamed in 0.13.0 (it was *HCL DX Script Application operator* until 0.12.x; same API):
+use Node.js 24. Renamed in 0.13.0 (it was `hcl-dx-scriptapp-operator` until 0.12.x; same API):
 [upgrading from 0.12.x](CHANGELOG.md#0130--2026-11-23).
 
 ## Licence

@@ -41,8 +41,9 @@ DESCRIPTION = """\
 **DX Delivery Operator** delivers HCL DX applications and content from Git, declaratively, and keeps them in DX
 exactly as declared (drift correction).
 
-- **Script Applications**: pushes them to WCM (from an OCI image, a Git repository or a URL), with substitutions,
-  dependencies on their backend, and their **pages** (`DXPage`) and **DAM collections** (`DXDamCollection`).
+- **Script Applications**: pushes them to WCM (their files come from an OCI image, a ConfigMap or a URL to a
+  .tar.gz/.zip archive), with substitutions, dependencies on their backend, and their **pages** (`DXPage`) and
+  **DAM collections** (`DXDamCollection`).
 - **Backend databases** (`DXDatabase`): PostgreSQL, Oracle or SQL Server user and database for an application.
 - **Moving content between portals** as OCI artifacts in your registry: WCM libraries (`DXWCMLibraryExport`,
   `DXWCMLibraryImport`), themes (`DXTheme`), pages and XMLAccess (`DXXMLAccess`), whole portal bundles (`DXExport`).
@@ -70,27 +71,33 @@ spec:
 
 Until then the operator runs but does not call DXClient (the resources report it).
 
+### Examples
+
+The examples of this page are the samples of the repository (`samples/`). The Script Application `dxop-hello` reads
+the ConfigMap `hello-files` and the DAM collection `dxop-brand` the ConfigMap `brand-files`: create them with the
+sample files (`samples/01-hello/hello.yaml`, `samples/03-dam/dam.yaml`), as the getting started guide does. The
+others name placeholders to replace (`example.com` hosts, `my-library`, the PostgreSQL server).
+
 ### Java extensions
 
-To use `DXJavaExtension` in a portal namespace, label it `dx.europesip.com/java-extensions=enabled`.
+To use `DXJavaExtension` in a portal namespace, label it `dx.europesip.com/java-extensions=enabled`. Video (8 min):
+[Java portlets on HCL DX Compose without a custom image](https://youtu.be/bvTHifIU8nA).
 
-Documentation: https://github.com/europesip/dx-delivery-operator · Not an HCL product. HCL, HCL DX and HCL DX
-Compose are trademarks of HCL Technologies.
+Getting started: https://github.com/europesip/dx-delivery-operator/blob/main/docs/getting-started.md
+
+Not an HCL product. HCL, HCL DX and HCL DX Compose are trademarks of HCL Technologies.
 """
 
-ALM_EXAMPLES = [
+ALM_EXAMPLES = [  # the connection of samples/00-connection.yaml, without the comments and optional fields
     {"apiVersion": "dx.europesip.com/v1alpha1", "kind": "DXConnection", "metadata": {"name": "dx"},
      "spec": {"url": "https://dx.example.com", "portalCredentialsSecret": {"name": "dx-admin"}}},
-    {"apiVersion": "dx.europesip.com/v1alpha1", "kind": "DXScriptApplication", "metadata": {"name": "time-off"},
-     "spec": {"connectionRef": {"name": "dx"},
-              "source": {"image": {"ref": "ghcr.io/acme/time-off:2.3.0", "path": "/app"}},
-              "wcm": {"title": "Time off"}}},
 ]
 
 
 def alm_examples():
-    """One example per kind: the first one of the samples/ folder (the DXConnection and DXScriptApplication above
-    first), without namespace or status."""
+    """One example per kind: the DXConnection above, then the first one of each kind in the samples/ folder (sample
+    01 gives the DXScriptApplication dxop-hello and its DXPage), without namespace or status. The samples must stay
+    generic (example.com, no internal names): they are what OperatorHub shows."""
     out = list(ALM_EXAMPLES)
     seen = {e["kind"] for e in out}
     for f in sorted((ROOT / "samples").glob("*/*.yaml")):
@@ -147,6 +154,11 @@ def deployment(dep):
     return {"name": NAME, "label": {"app.kubernetes.io/name": NAME}, "spec": spec}
 
 
+def first_paragraph(text):
+    """The first paragraph of a CRD description on one line (controller-gen wraps it at 80 columns)."""
+    return " ".join(text.split("\n\n")[0].split())
+
+
 def owned_crds(crd_dir):
     owned = []
     for f in sorted(crd_dir.glob("*.yaml")):
@@ -156,7 +168,7 @@ def owned_crds(crd_dir):
             if v.get("served"):
                 desc = (v.get("schema", {}).get("openAPIV3Schema", {}).get("description") or kind).strip()
                 owned.append({"name": crd["metadata"]["name"], "version": v["name"], "kind": kind,
-                              "displayName": kind, "description": desc.split("\n")[0][:300]})
+                              "displayName": kind, "description": first_paragraph(desc)})
     return owned
 
 
@@ -223,8 +235,13 @@ def main():
             "description": DESCRIPTION, "minKubeVersion": "1.27.0",
             "icon": [{"base64data": icon, "mediatype": "image/svg+xml"}],
             "keywords": chart.get("keywords", []),
-            "links": [{"name": "Documentation", "url": REPO},
-                      {"name": "Release history", "url": REPO + "/blob/main/CHANGELOG.md"}],
+            "links": [{"name": "Documentation", "url": REPO + "/blob/main/docs/getting-started.md"},
+                      {"name": "GitHub", "url": REPO},
+                      {"name": "Release history", "url": REPO + "/blob/main/CHANGELOG.md"},
+                      {"name": "Issues", "url": REPO + "/issues"},
+                      {"name": "Artifact Hub (Helm chart)",
+                       "url": "https://artifacthub.io/packages/helm/dx-delivery-operator/dx-delivery-operator"},
+                      {"name": "Video: Java portlets without a custom image", "url": "https://youtu.be/bvTHifIU8nA"}],
             "maintainers": [{"name": "EUROPESIP", "email": "info@europesip.com"}],
             "provider": {"name": "EUROPESIP", "url": "https://www.europesip.com"},
             "installModes": [{"type": "OwnNamespace", "supported": True},

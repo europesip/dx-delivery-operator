@@ -15,7 +15,7 @@ import (
 
 // DXExportPage is a page to export: by unique name, with or without the pages under it.
 type DXExportPage struct {
-	// UniqueName of the page in DX (for example orbita-site).
+	// UniqueName of the page in DX (for example my-site).
 	// +kubebuilder:validation:MinLength=1
 	UniqueName string `json:"uniqueName"`
 	// Descendants: also every page under it (export-descendants). Default true.

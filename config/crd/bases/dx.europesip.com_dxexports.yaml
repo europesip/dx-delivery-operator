@@ -132,7 +132,7 @@ spec:
                     type: string
                   image:
                     description: |-
-                      Image: reference of the artifact, for example harbor.example.com/project/wcm/orbita-20261119:1. It holds the
+                      Image: reference of the artifact, for example harbor.example.com/project/wcm/my-library-20261119:1. It holds the
                       zip of the export (wcm-export-<name>.zip) and EXPORT-INFO.txt, and DXWCMLibraryImport reads it as an image
                       source.
                     minLength: 1
@@ -185,7 +185,7 @@ spec:
                             Default true.'
                           type: boolean
                         uniqueName:
-                          description: UniqueName of the page in DX (for example orbita-site).
+                          description: UniqueName of the page in DX (for example my-site).
                           minLength: 1
                           type: string
                       required:

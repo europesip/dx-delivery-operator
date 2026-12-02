@@ -3,13 +3,13 @@
 apiVersion: v2
 name: dx-delivery-operator
 description: >-
-  DX Delivery Operator (formerly HCL DX Script Application operator): delivers HCL DX applications and content
+  DX Delivery Operator (formerly hcl-dx-scriptapp-operator): delivers HCL DX applications and content
   from Git. It pushes Script Applications to WCM, creates their pages and DAM collections, prepares the database
   of their backend, moves WCM libraries, themes, pages and portal bundles between portals, and keeps everything
   as declared (drift correction). Not an HCL product.
 type: application
-version: 0.17.1
-appVersion: "0.17.1"
+version: 0.17.2
+appVersion: "0.17.2"
 home: https://github.com/europesip/dx-delivery-operator
 icon: https://raw.githubusercontent.com/europesip/dx-delivery-operator/main/docs/images/europesip-icon.svg
 sources: [https://github.com/europesip/dx-delivery-operator]
@@ -39,30 +39,30 @@ annotations:
   # Images of this chart version (update with every release, like appVersion)
   artifacthub.io/images: |
     - name: manager
-      image: ghcr.io/europesip/dx-delivery-operator:0.17.1
+      image: ghcr.io/europesip/dx-delivery-operator:0.17.2
       platforms:
         - linux/amd64
     - name: dx-extensions-init
-      image: ghcr.io/europesip/dx-delivery-operator/dx-extensions-init:0.17.1
+      image: ghcr.io/europesip/dx-delivery-operator/dx-extensions-init:0.17.2
       platforms:
         - linux/amd64
   # Changes of this chart version, from CHANGELOG.md (replace with every release)
   artifacthub.io/changes: |
-    - kind: added
-      description: "Artifact Hub listing: icon, chart README, images, CRDs and links; verified publisher. No change to the operator"
+    - kind: fixed
+      description: "OLM bundle: full CRD descriptions, correct sources (image, ConfigMap, URL), generic examples that work on a fresh install, more links"
       links:
-        - name: Issue 77
-          url: https://github.com/europesip/dx-delivery-operator/issues/77
+        - name: Issue 85
+          url: https://github.com/europesip/dx-delivery-operator/issues/85
     - kind: changed
-      description: "README: install from OperatorHub.io (OLM) or Artifact Hub (Helm), and which one to choose"
+      description: "Samples 04 and 14 and the API docs without internal names; the deprecated alias hcl-dx-scriptapp-operator is no longer published"
       links:
-        - name: Issue 80
-          url: https://github.com/europesip/dx-delivery-operator/issues/80
+        - name: Issue 85
+          url: https://github.com/europesip/dx-delivery-operator/issues/85
     - kind: added
-      description: "DXJavaExtension: delivery through the HCL customer startup folder (spec.delivery: startupHook) (0.17.0)"
+      description: "Docs for new users: runnable quick start, troubleshooting, uninstall, SECURITY.md, CONTRIBUTING.md"
       links:
-        - name: Issue 72
-          url: https://github.com/europesip/dx-delivery-operator/issues/72
+        - name: Issue 83
+          url: https://github.com/europesip/dx-delivery-operator/issues/83
   artifacthub.io/crds: |
     - kind: DXConnection
       version: v1alpha1
@@ -73,7 +73,7 @@ annotations:
       version: v1alpha1
       name: dxscriptapplications.dx.europesip.com
       displayName: DXScriptApplication
-      description: Script Application pushed to WCM from an image, Git or a URL
+      description: Script Application pushed to WCM from an OCI image, a ConfigMap or a URL
     - kind: DXPage
       version: v1alpha1
       name: dxpages.dx.europesip.com

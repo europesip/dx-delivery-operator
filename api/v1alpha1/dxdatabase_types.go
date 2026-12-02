@@ -58,7 +58,7 @@ type DXDatabaseSpec struct {
 	// +kubebuilder:default=PostgreSQL
 	// +optional
 	Engine DatabaseEngine `json:"engine,omitempty"`
-	// Host of the database server, for example dx-pg-rw.dx-shared.svc.cluster.local.
+	// Host of the database server, for example postgres.databases.svc.
 	// +kubebuilder:validation:MinLength=1
 	Host string `json:"host"`
 	// Port (default: 5432 PostgreSQL, 1521 Oracle, 1433 SQL Server).
