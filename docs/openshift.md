@@ -98,7 +98,11 @@ Validate it with `bin/operator-sdk bundle validate bundle/<version> --select-opt
   `operators/dx-delivery-operator/<version>` (the content of `bundle/<version>/`); a catalog shows the new version
   once its pull request is merged. 0.17.2 corrects what the catalog page shows: full CRD descriptions, the real
   sources of a Script Application (OCI image, ConfigMap or URL), examples taken from the samples, and links to the
-  getting started guide, issues, Artifact Hub and the Java extensions video.
+  getting started guide, issues, Artifact Hub and the Java extensions video. The 0.17.2 pull requests
+  ([community-operators#10094](https://github.com/k8s-operatorhub/community-operators/pull/10094),
+  [community-operators-prod#12161](https://github.com/redhat-openshift-ecosystem/community-operators-prod/pull/12161))
+  were still under review when 0.17.3 was tagged, so 0.17.3 (`replaces: dx-delivery-operator.v0.17.2`) is submitted
+  once they are merged.
 
 ### Install from the OpenShift console
 

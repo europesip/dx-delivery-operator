@@ -6,7 +6,7 @@ Para volver a una versión anterior: `helm upgrade dxop oci://ghcr.io/europesip/
 desde la 0.13.0, `oci://ghcr.io/europesip/charts/hcl-dx-scriptapp-operator` para la 0.12.x y anteriores
 (la 0.3.0 renombró los recursos: mira sus notas).
 
-## Sin publicar
+## 0.17.3 · 2026-12-02 · Los nombres sacados de títulos de DX conservan sus letras (carpetas de librerías en DX Core, ficheros de temas)
 
 **Los nombres sacados de títulos de DX conservan sus letras** (#87, gemela de la issue #12 de DX Transfer Studio):
 - DX Core, `DXWCMLibraryImport` por DXConnect: la carpeta de cada librería en el archivo perdía todas las mayúsculas

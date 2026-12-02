@@ -27,7 +27,7 @@ acéptala de una de las dos formas siguientes; hasta entonces el operador arranc
 **Con Helm** (cualquier Kubernetes):
 
 ```bash
-helm upgrade --install dxop oci://ghcr.io/europesip/charts/dx-delivery-operator --version 0.17.2 \
+helm upgrade --install dxop oci://ghcr.io/europesip/charts/dx-delivery-operator --version 0.17.3 \
   -n dxop-system --create-namespace --set dxclient.acceptLicense=true
 kubectl -n dxop-system rollout status deploy/dxop-dx-delivery-operator
 ```
