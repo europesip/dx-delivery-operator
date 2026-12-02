@@ -26,18 +26,16 @@ de la página) y, para usuarios con sesión y permiso de edición, un **modo EDI
 | `dxjavaextension.yaml` | El recurso: artefacto, ruta y una página `…/wps/portal/Home/showcase` (entrega `webhook`, la de por defecto) |
 | `dxjavaextension-startuphook.yaml` | Lo mismo con entrega `startupHook` (0.17.0): por la carpeta de arranque de cliente de la imagen de HCL, sin webhook; mira [Dos modos de entrega](../../docs/java-extensions.es.md#dos-modos-de-entrega-webhook-por-defecto-o-startup-hook) |
 
-Publicado por EUROPESIP, público (no hace falta pull secret) y con etiquetas inmutables, en dos registros:
+Publicado por EUROPESIP en ghcr.io, público (no hace falta pull secret) y con etiquetas inmutables:
 
 ```
 ghcr.io/europesip/dx-delivery-operator/samples/europesip-showcase-portlet:1.0.2
 ghcr.io/europesip/dx-delivery-operator/samples/europesip-showcase-portlet:1.1.2
-harbor.k3s.europesip.com/public/dx-delivery-operator/samples/europesip-showcase-portlet:1.0.2
-harbor.k3s.europesip.com/public/dx-delivery-operator/samples/europesip-showcase-portlet:1.1.2
 ```
 
 Están las versiones 1.0.0 a 1.1.2, y también `test-hello-portlet:1.0` y `1.1`, el portlet mínimo de nuestra primera
-prueba de concepto. El proyecto `public` de Harbor es de solo lectura (descarga anónima); el workflow
-`.github/workflows/publish-samples.yml` lo copia a ghcr.io.
+prueba de concepto. El workflow `.github/workflows/publish-samples.yml` los copia a ghcr.io desde el registro de
+compilación de EUROPESIP.
 
 Requisitos: el operador con `javaExtensions.enabled=true`, el namespace con la etiqueta
 `dx.europesip.com/java-extensions=enabled`, un `DXConnection` y un pull secret de tu registro. Después:

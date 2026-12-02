@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 EUROPESIP
+name: "💬 Question / feedback"
+description: Ask a question, tell us what was hard to set up, or share feedback about the operator or its docs.
+title: "[Question] "
+projects: ["europesip/3"]
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying the operator. The more context you give, the faster we can help.
+        Steps that usually help first: [Getting started](https://github.com/europesip/dx-delivery-operator/blob/main/docs/getting-started.md) ·
+        [Troubleshooting](https://github.com/europesip/dx-delivery-operator/blob/main/docs/troubleshooting.md).
+        **Never paste credentials, tokens, keys or licence data**: replace them with `***`.
+        Security problems go to a private report instead: [SECURITY.md](https://github.com/europesip/dx-delivery-operator/blob/main/SECURITY.md).
+  - type: textarea
+    id: question
+    attributes:
+      label: Question or feedback
+      description: What do you want to know, or what was confusing, missing or hard?
+    validations: {required: true}
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - "Kubernetes (k3s, RKE2, kubeadm...)"
+        - "Managed Kubernetes (EKS, AKS, GKE...)"
+        - "OpenShift"
+        - "Other"
+    validations: {required: true}
+  - type: input
+    id: platform-version
+    attributes:
+      label: Platform version
+      placeholder: "Kubernetes 1.33 / OpenShift 4.18"
+    validations: {required: true}
+  - type: input
+    id: dx
+    attributes:
+      label: HCL DX version
+      description: DX Compose CF (or DX Core CF) the operator talks to.
+      placeholder: "DX Compose CF239"
+    validations: {required: true}
+  - type: dropdown
+    id: install
+    attributes:
+      label: Install method
+      options:
+        - "Helm chart (oci://ghcr.io/europesip/charts/dx-delivery-operator)"
+        - "OperatorHub.io (OLM)"
+        - "OpenShift console (community catalog)"
+        - "Argo CD / GitOps"
+        - "Other / not installed yet"
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: Operator version
+      description: "Chart or image version (helm list -A, or the CSV with OLM)."
+      placeholder: "0.17.1"
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try?
+      description: The steps, the YAML you applied (without secrets) and what you expected.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Status and logs
+      description: "`kubectl get <kind> <name> -o yaml` (the status), `kubectl get events`, and the operator log, without secrets."
+      render: shell

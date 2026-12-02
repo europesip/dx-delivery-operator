@@ -44,12 +44,12 @@ spec:
 # DXDatabase, before
 spec:
   adminSecret: { name: dx-pg-superuser }
-  adminSecretNamespace: dx-shared
+  adminSecretNamespace: databases
   secretName: dxop-visits-db
 # after
 spec:
   dbAdminCredentialsSecret: { name: dx-pg-superuser }
-  dbAdminCredentialsSecretNamespace: dx-shared
+  dbAdminCredentialsSecretNamespace: databases
   outputSecretName: dxop-visits-db
 ```
 

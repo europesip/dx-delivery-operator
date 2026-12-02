@@ -17,6 +17,7 @@ exclude_docs: |
 
 nav:
   - Overview: index.md
+  - Getting started: getting-started.md
   - Features: features.md
   - Why an operator: why.md
   - How it works: how-it-works.md
@@ -30,10 +31,13 @@ nav:
   - 'Java extensions (DXJavaExtension)': java-extensions.md
   - 'OpenShift and other platforms': openshift.md
   - 'Artifact Hub listing': artifact-hub.md
+  - Troubleshooting: troubleshooting.md
+  - Uninstall and cleanup: uninstall.md
   - API reference: reference.md
   - How we work: workflow.md
   - Español:
       - Introducción: index.es.md
+      - Primeros pasos: getting-started.es.md
       - Funciones: features.es.md
       - Por qué un operador: why.es.md
       - Cómo funciona: how-it-works.es.md
@@ -47,6 +51,8 @@ nav:
       - 'Extensiones Java (DXJavaExtension)': java-extensions.es.md
       - 'OpenShift y otras plataformas': openshift.es.md
       - 'Publicación en Artifact Hub': artifact-hub.es.md
+      - Resolución de problemas: troubleshooting.es.md
+      - Desinstalar y limpiar: uninstall.es.md
       - Cómo trabajamos: workflow.es.md
 
 # Heading anchors as GitHub makes them (accents kept: #instalación), so the same links work on GitHub and here

@@ -8,6 +8,14 @@ for 0.13.0 and later, `oci://ghcr.io/europesip/charts/hcl-dx-scriptapp-operator`
 
 ## Unreleased
 
+- Docs and samples for new users (#83): a runnable quick start built on sample 01 (ConfigMap, no registry) and a new
+  *Getting started* page with Helm and OLM install, expected output and where to look on errors; new *Troubleshooting*
+  (every status reason and its fix) and *Uninstall and cleanup* pages; README *Security* corrected (`watchNamespaces`
+  limits what the operator watches, not its cluster-wide RBAC) with what each sensitive permission is for;
+  `SECURITY.md`, `CONTRIBUTING.md` and a *Question / feedback* issue form; Kubernetes 1.27+ stated everywhere (the OLM
+  bundle minimum). Samples: generic host names, `tlsCASecret` optional, `samples/kustomization.yaml` limited to the
+  samples without extra prerequisites. The DXClient licence error now also names `DXCLIENT_ACCEPT_LICENSE` for
+  OLM/OpenShift.
 - Docs: the operator is published in the OpenShift community catalog (community-operators-prod#12110, merged 30-nov-2026); install steps from the OpenShift console and with a Subscription (`docs/openshift.md`).
 
 ## 0.17.1 · 2026-11-28 · Artifact Hub listing and catalogs (no change to the operator)

@@ -13,6 +13,7 @@ place, and easy to follow: the first step towards **spec-driven development**.
 | 🚀 Enhancement (spec) | `enhancement` | A new capability, option or use case |
 | 🐞 Bug | `bug` | Something does not behave as it should |
 | 🧱 Tech debt | `tech-debt` | A shortcut to pay back before it becomes a bug |
+| 💬 Question / feedback | `question` | A question, or feedback on the operator or its docs (platform, versions, what you tried) |
 
 Blank issues are disabled, so everyone writes them the same way. The key part is the **acceptance criteria**:
 checkable statements ("given … when … then …"). Big changes are **epics**: split them into sub-issues.

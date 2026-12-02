@@ -48,12 +48,12 @@ spec:
 apiVersion: dx.europesip.com/v1alpha1
 kind: DXXMLAccess
 metadata:
-  name: import-pages-orbita-site
+  name: import-pages-my-site
 spec:
   connectionRef: { name: dx }
   source:
     image:
-      ref: harbor.example.com/dx-artifacts/sites/orbita-site:20261119-0900
+      ref: harbor.example.com/dx-artifacts/sites/my-site:20261119-0900
       pullSecrets: [{ name: harbor-dx }]
   files: [xmlaccess/01-pages.xml]
   objectIDs: Keep

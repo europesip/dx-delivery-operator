@@ -48,7 +48,7 @@ func NewDXClientFromEnv() *DXClient {
 // Available says whether DXClient can run here, and why not.
 func (d *DXClient) Available() error {
 	if !d.LicenseAccepted {
-		return errors.New("the DXClient licence has not been accepted (Helm value dxclient.acceptLicense=true)")
+		return errors.New("the DXClient licence has not been accepted: set the Helm value dxclient.acceptLicense=true, or with OLM/OpenShift the env DXCLIENT_ACCEPT_LICENSE=true in spec.config.env of the Subscription")
 	}
 	if _, err := os.Stat(filepath.Join(d.Home, "bin", "dxclient")); err != nil {
 		return fmt.Errorf("DXClient not found in %s", d.Home)

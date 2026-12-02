@@ -13,6 +13,7 @@ en un único sitio y es fácil de seguir: el primer paso hacia el **desarrollo g
 | 🚀 Enhancement (spec) | `enhancement` | Una capacidad, opción o caso de uso nuevo |
 | 🐞 Bug | `bug` | Algo no se comporta como debería |
 | 🧱 Tech debt | `tech-debt` | Un atajo que hay que pagar antes de que se convierta en un bug |
+| 💬 Question / feedback | `question` | Una pregunta, o comentarios sobre el operador o su documentación (plataforma, versiones, qué has probado) |
 
 Los issues en blanco están desactivados, para que todos se escriban igual. Lo importante son los **criterios de
 aceptación**: afirmaciones comprobables («dado … cuando … entonces …»). Los cambios grandes son **épicas**: se dividen

@@ -25,18 +25,16 @@ badge, to see a version change.
 | `dxjavaextension.yaml` | The resource: artifact, context root and a page `…/wps/portal/Home/showcase` (delivery `webhook`, the default) |
 | `dxjavaextension-startuphook.yaml` | The same with delivery `startupHook` (0.17.0): through the customer startup folder of the HCL image, no webhook; see [Two delivery modes](../../docs/java-extensions.md#two-delivery-modes-webhook-default-or-startup-hook) |
 
-Published by EUROPESIP, public (no pull secret needed) and with immutable tags, in two registries:
+Published by EUROPESIP on ghcr.io, public (no pull secret needed) and with immutable tags:
 
 ```
 ghcr.io/europesip/dx-delivery-operator/samples/europesip-showcase-portlet:1.0.2
 ghcr.io/europesip/dx-delivery-operator/samples/europesip-showcase-portlet:1.1.2
-harbor.k3s.europesip.com/public/dx-delivery-operator/samples/europesip-showcase-portlet:1.0.2
-harbor.k3s.europesip.com/public/dx-delivery-operator/samples/europesip-showcase-portlet:1.1.2
 ```
 
 Versions 1.0.0 to 1.1.2 are there, and also `test-hello-portlet:1.0` and `1.1`, the minimal portlet of our first
-proof of concept. The Harbor project `public` is read-only (anonymous pull); the workflow
-`.github/workflows/publish-samples.yml` copies it to ghcr.io.
+proof of concept. The workflow `.github/workflows/publish-samples.yml` copies them to ghcr.io from EUROPESIP's build
+registry.
 
 Prerequisites: the operator with `javaExtensions.enabled=true`, the namespace labelled
 `dx.europesip.com/java-extensions=enabled`, a `DXConnection` and a pull secret for your registry. Then:
