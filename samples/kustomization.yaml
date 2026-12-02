@@ -1,5 +1,16 @@
-# Every sample, for "kubectl apply -k samples" or an ArgoCD Application (examples/argocd). The namespace needs
-# the Secrets dx-admin and dx-ca first (see the README), and sample 04 the PostgreSQL superuser Secret.
+# The basic samples, for "kubectl apply -k samples/" or an Argo CD Application (examples/argocd). They only need the
+# DX Secret of 00-connection.yaml (and dx-ca if you uncomment tlsCASecret there) and public images and URLs: no
+# registry login, no database. Start with docs/getting-started.md (sample 01 alone) before applying all of them.
+#
+# Not listed on purpose, apply them one by one with "kubectl apply -f" once their prerequisites are in place:
+#   04-backend-db          a PostgreSQL server, a Secret with an administrator that can create databases, an Ingress
+#   07-verify              mode Verify: it reports NotFound until the application it checks (sample 01) is in DX
+#   10-wcm-library-import  a WCM library export of your own in a registry
+#   11-xmlaccess           its second request imports pages from an artifact in a registry of your own
+#   12-wcm-library-export, 13-dx-export   a registry of your own to push to (and its credentials)
+#   14-wcm-admin-task      a WCM library of your own (change the library name)
+#   15-dx-core             a DX Core server
+#   16-java-portlet        the operator installed with javaExtensions.enabled=true and a labelled portal namespace
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
@@ -7,13 +18,7 @@ resources:
   - 01-hello/hello.yaml
   - 02-image/hello-dx.yaml
   - 03-dam/dam.yaml
-  - 04-backend-db/visits.yaml
   - 05-bundle-image/clock.yaml
   - 06-url/url.yaml
-  - 07-verify/verify.yaml
   - 08-page/page.yaml
   - 09-theme/theme.yaml
-  - 11-xmlaccess/xmlaccess.yaml
-  # 10-wcm-library-import, 12-wcm-library-export, 13-dx-export, 14-wcm-admin-task and 15-dx-core are not listed: they need a WCM library export or
-  # libraries, pages
-  # and a registry of your own (see their comments)

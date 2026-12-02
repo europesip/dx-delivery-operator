@@ -4,6 +4,9 @@
 # Prefer that your DBA keeps the credentials? Skip the DXDatabase and give the backend the Secret they provide (for
 # example an ExternalSecret from your vault). The backend is published on the DX host
 # (same origin: the browser sends the DX session, no CORS).
+# Prerequisites: a PostgreSQL server and a Secret with an administrator that can create users and databases
+# (keys username and password), and an Ingress controller of class nginx for the DX host. This is why it is not
+# part of samples/kustomization.yaml: apply it on its own with kubectl apply -f.
 apiVersion: dx.europesip.com/v1alpha1
 kind: DXDatabase
 metadata:
@@ -12,7 +15,7 @@ spec:
   engine: PostgreSQL                              # PostgreSQL (default), Oracle or SQLServer
   host: dx-pg-rw.dx-shared.svc.cluster.local     # your database server
   dbAdminCredentialsSecret: { name: dx-pg-superuser }          # an administrator that can create users and databases
-  dbAdminCredentialsSecretNamespace: dx-shared
+  dbAdminCredentialsSecretNamespace: dx-shared   # where that Secret is (default: this namespace)
   database: dxop_visits
   outputSecretName: dxop-visits-db                      # written by the operator: username, password, uri, jdbcUrl...
 ---
@@ -51,7 +54,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: dx-demo.apps.promox.europesip-lab.com   # the DX host
+    - host: dx.example.com   # the DX host (the same as url in 00-connection.yaml)
       http:
         paths:
           - path: /dxop-visits

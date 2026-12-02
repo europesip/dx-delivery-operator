@@ -61,67 +61,61 @@ Every resource, in detail: [Features](docs/features.md) · every field: [API ref
 
 ## Quick start
 
-Requirements: Kubernetes 1.28+, Helm 3.8+, a DX user (Editor on the Script Application Library; pages and DAM need a
-DX administrator). **No registry login**: the chart and the images are public.
+A first success in about 10 minutes, with [sample 01](samples/01-hello/hello.yaml) (one HTML file in a
+ConfigMap and a page: no registry, no image build, no database). The full walk-through, with the OLM install and
+what to do when a step fails: [Getting started](docs/getting-started.md).
+
+Requirements: HCL DX Compose (tested on CF239) reachable over HTTPS from the cluster, a DX administrator user,
+Kubernetes 1.27 or later (tested on 1.35), Helm 3.8 or later. **No registry login**: the chart and the images are
+public.
 
 1. **Install.** The operator image includes HCL DXClient, HCL software under its own licence
    ([LICENSE-DXClient.md](LICENSE-DXClient.md)): read it (`docker run --rm hclcr.io/dx-public/dxclient:v95_CF239_20261103-1404 /dxclient/bin/dxclient accept-license`) and accept it.
+   With OLM (OperatorHub.io, OpenShift) the licence is accepted in the Subscription instead
+   ([below](#install-from-a-catalog-operatorhubio-or-artifact-hub)).
 
    ```bash
    helm upgrade --install dxop oci://ghcr.io/europesip/charts/dx-delivery-operator --version 0.17.1 \
      -n dxop-system --create-namespace --set dxclient.acceptLicense=true
    ```
 
-2. **Connect to DX** from the namespace of your applications (the CA only for a self-signed or private certificate):
+2. **Connect to DX.** Create the namespace and the Secret with the DX user, then apply
+   [samples/00-connection.yaml](samples/00-connection.yaml) with `url` set to your DX host
+   (`https://dx.example.com`: scheme and host only). Only for a self-signed or private certificate, also create a
+   Secret `dx-ca` with the key `ca.crt` and uncomment `tlsCASecret` in that file.
 
    ```bash
-   kubectl create namespace intranet
-   kubectl -n intranet create secret generic dx-admin --from-literal=username='<DX user>' --from-literal=password='<password>'
-   kubectl -n intranet create secret generic dx-ca --from-file=ca.crt=dx-ca.crt
+   kubectl create namespace dxop-samples
+   kubectl -n dxop-samples create secret generic dx-admin --from-literal=username='<DX admin>' --from-literal=password='<password>'
+   curl -sLO https://raw.githubusercontent.com/europesip/dx-delivery-operator/main/samples/00-connection.yaml
+   # edit url, then:
+   kubectl -n dxop-samples apply -f 00-connection.yaml
+   kubectl -n dxop-samples get dxconnection dx -o wide       # READY True: "signed in to https://dx.example.com as ..."
    ```
 
-   ```yaml
-   apiVersion: dx.europesip.com/v1alpha1
-   kind: DXConnection
-   metadata: { name: dx }
-   spec:
-     url: https://dx.example.com
-     portalCredentialsSecret: { name: dx-admin }
-     tlsCASecret: { name: dx-ca }
-   ```
-
-3. **Deliver an application and its page:**
-
-   ```yaml
-   apiVersion: dx.europesip.com/v1alpha1
-   kind: DXScriptApplication
-   metadata: { name: time-off }
-   spec:
-     connectionRef: { name: dx }
-     source:
-       image: { ref: ghcr.io/acme/time-off:2.3.0, path: /app }   # the built app (dist/)
-     wcm: { title: "Time off" }
-     substitutions:
-       - { name: API_URL, value: /time-off-api }                 # ${API_URL} in the files
-     dependsOn:
-       - { kind: Deployment, name: time-off-api }                # push only when the backend is up
-   ---
-   apiVersion: dx.europesip.com/v1alpha1
-   kind: DXPage
-   metadata: { name: time-off }
-   spec:
-     connectionRef: { name: dx }
-     titles: { en: "Time off", es: "Vacaciones" }
-     applications: [{ name: time-off }]
-   ```
-
-4. **Watch it:**
+3. **Deliver the hello application and its page:**
 
    ```bash
-   kubectl -n intranet get dxconnections,dxscriptapplications,dxpages
-   kubectl -n intranet get events --field-selector involvedObject.kind=DXScriptApplication
-   kubectl -n intranet annotate dxscriptapplication time-off dx.europesip.com/reconcile="$(date +%s)" --overwrite  # force now
+   kubectl -n dxop-samples apply -f https://raw.githubusercontent.com/europesip/dx-delivery-operator/main/samples/01-hello/hello.yaml
+   kubectl -n dxop-samples get dxscriptapplications,dxpages
    ```
+
+   After about a minute both are `READY True` with reason `Created`; `kubectl -n dxop-samples get dxpage dxop-hello
+   -o wide` shows the URL of the page in DX.
+
+4. **If something is not Ready**, the reason and message say why:
+
+   ```bash
+   kubectl -n dxop-samples describe dxscriptapplication dxop-hello
+   kubectl -n dxop-samples get events --sort-by=.lastTimestamp
+   kubectl -n dxop-system logs deploy/dxop-dx-delivery-operator
+   ```
+
+   Every reason and its fix: [Troubleshooting](docs/troubleshooting.md).
+
+A real application usually comes from an image of your own registry, calls a backend and waits for it
+(`dependsOn`): see the illustrative [real-world example](docs/getting-started.md#a-real-world-example-illustrative)
+and samples [02](samples/02-image/hello-dx.yaml) and [04](samples/04-backend-db/visits.yaml).
 
 Values of the chart: [values.yaml](charts/dx-delivery-operator/values.yaml) (for example `watchNamespaces`).
 Step-by-step guides: [Migrate a portal](docs/migration-guide.md) · [Java extensions](docs/java-extensions.md) ·
@@ -186,8 +180,10 @@ Videos (English, subtitles EN/ES):
 
 ## Samples
 
-Small applications, each one showing one case. Apply them in a namespace with the two Secrets and
-[00-connection.yaml](samples/00-connection.yaml):
+Small applications, each one showing one case. Apply them in a namespace with the DX Secret and
+[00-connection.yaml](samples/00-connection.yaml). `kubectl apply -k samples/` applies the ones that need nothing
+else (01, 02, 03, 05, 06, 08, 09); the others list their prerequisites in
+[samples/kustomization.yaml](samples/kustomization.yaml):
 
 | Sample | What it shows |
 |---|---|
@@ -237,7 +233,7 @@ The Helm chart is still a good choice for a single application installed once. T
 | | |
 |---|---|
 | **DX** | DX Compose (default, tested on CF239); [DX Core](docs/dx-core.md) (`runtime: core`); traditional DX on WebSphere as source or target of exports and imports |
-| **Kubernetes** | 1.28+; tested on k3s. The same chart runs on **OpenShift** (`restricted-v2`, no fixed UID, OpenShift service CA) without extra values, but it **has not been tested on OpenShift yet**: [OpenShift and other platforms](docs/openshift.md) |
+| **Kubernetes** | 1.27 or later (the minimum of the OLM bundle); tested on k3s with Kubernetes 1.35. The same chart runs on **OpenShift** (`restricted-v2`, no fixed UID, OpenShift service CA) without extra values, but it **has not been tested on OpenShift yet**: [OpenShift and other platforms](docs/openshift.md) |
 | **Install** | Helm chart `oci://ghcr.io/europesip/charts/dx-delivery-operator`; an OLM bundle generated from it (`make bundle`) is published on [OperatorHub.io](https://operatorhub.io/operator/dx-delivery-operator) and the chart on [Artifact Hub](https://artifacthub.io/packages/helm/dx-delivery-operator/dx-delivery-operator) ([which one to use](#install-from-a-catalog-operatorhubio-or-artifact-hub)); and in the OpenShift community catalog ([details](docs/openshift.md#operatorhub-olm-bundle)) |
 | **Databases** (`DXDatabase`) | PostgreSQL, Oracle, SQL Server (existing servers) |
 
@@ -245,6 +241,7 @@ The Helm chart is still a good choice for a single application installed once. T
 
 | | |
 |---|---|
+| [Getting started](docs/getting-started.md) | Install, connect and deliver a first application in about 10 minutes |
 | [Features](docs/features.md) | Every resource and what the operator does with it |
 | [How it works](docs/how-it-works.md) | The pieces, the reconciliation loop of each resource, concurrency, status and events |
 | [Guide: migrate a portal, XMLAccess](docs/migration-guide.md) | Libraries, Portal Site, pages, themes and XMLAccess requests |
@@ -252,6 +249,7 @@ The Helm chart is still a good choice for a single application installed once. T
 | [Java extensions](docs/java-extensions.md) | `DXJavaExtension`: custom Java on the official Web Engine image |
 | [WCM maintenance modules](docs/wcm-admin-tasks.md) · [DX Core](docs/dx-core.md) · [OpenShift](docs/openshift.md) | Specific cases |
 | [Restrictions and limitations](docs/limitations.md) · [Secret fields](docs/secret-fields.md) | What DX allows; whose credentials go where |
+| [Troubleshooting](docs/troubleshooting.md) · [Uninstall and cleanup](docs/uninstall.md) | Every status reason and its fix; removing resources, the operator and the CRDs |
 | [API reference](docs/reference.md) | Every field of every resource, generated from the CRDs |
 | [How we work](docs/workflow.md) | Issues, the project board and the specs |
 
@@ -273,13 +271,66 @@ The important ones (all of them in [docs/limitations.md](docs/limitations.md)):
 - **WCM library imports**: uploads of at most 500 MB, file names without spaces, 20-minute requests (handled with
   chunks); Portal Site is never imported unless asked.
 
+## Uninstall and cleanup
+
+Delete your resources **before** the operator: Script Applications, pages, DAM collections, themes, databases,
+Java extensions and XMLAccess resources carry a finalizer, and without the operator they stay in `Terminating`.
+`deletionPolicy` decides what happens in DX: `Retain` (default) leaves the object in DX, `Delete` removes it (and
+drops the database of a `DXDatabase`); it needs the DXConnection, so delete the DXConnection last.
+
+```bash
+kubectl -n dxop-samples delete dxjavaextensions,dxpages,dxscriptapplications,dxthemes,dxdamcollections,dxdatabases,dxxmlaccesses --all --wait
+kubectl -n dxop-samples delete dxconnections --all
+helm uninstall dxop -n dxop-system          # OLM: delete the Subscription and the CSV
+kubectl get crd -o name | grep '\.dx\.europesip\.com$' | xargs kubectl delete   # optional: deletes every resource of these kinds
+```
+
+Helm and OLM never delete the CRDs. Details, stuck finalizers and OLM: [Uninstall and cleanup](docs/uninstall.md).
+
+## Troubleshooting
+
+Each resource shows a `Ready` condition with a **reason** (column `REASON` of `kubectl get`) and a message, plus
+events. The most common ones:
+
+| Reason | Cause | Fix |
+|---|---|---|
+| `DXClientUnavailable` (DXConnection) | The HCL DXClient licence was not accepted | Helm: `--set dxclient.acceptLicense=true`. OLM/OpenShift: `DXCLIENT_ACCEPT_LICENSE=true` in `spec.config.env` of the Subscription |
+| `SecretError` (DXConnection) | The credentials or CA Secret is missing or lacks its keys | `username` and `password` (CA: `ca.crt`) in the namespace of the DXConnection |
+| `LoginFailed` (DXConnection) | DX not reachable, untrusted certificate, or wrong credentials | Check `url` from the cluster; add `tlsCASecret`; check the user |
+| `Waiting` | The DXConnection or a `dependsOn` is not ready yet | Read the message; normal for the first minute |
+| `SourceError`, `InvalidSource` | Image, ConfigMap or URL not readable; no main HTML file or a file over 4.5 MB | Fix the source or its `pullSecrets` |
+| `PushFailed`, `DXError`, `XMLAccessFailed` | DX refused the push, a REST call or an XMLAccess request | The message has DX's answer; usually the rights of the DX user |
+
+All reasons of every resource: [Troubleshooting](docs/troubleshooting.md).
+
 ## Security
 
 - The DX credentials stay in Secrets. DXClient gets them in its configuration file during each push (never on a
   command line) and the file is removed afterwards; passwords are redacted from logs.
-- The operator runs as a non-root user without privileges. It can read the Secrets and ConfigMaps of the namespaces
-  it watches (limit them with `watchNamespaces`) and needs a DX user with the rights of what you declare.
+- The operator runs as a non-root user without privileges and needs a DX user with the rights of what you declare.
 - Values of `substitutions` end up in files every visitor can download: never put credentials there.
+
+**RBAC is cluster-wide.** The Helm chart binds a **ClusterRole** to the operator, and the OLM bundle asks for the
+same rules as `clusterPermissions`. `watchNamespaces` (Helm) or the OperatorGroup (OLM) limits the namespaces the
+operator **watches and caches**, not what its ServiceAccount is allowed to do: the rules below apply in every
+namespace. Namespace-scoped RBAC is not offered yet. The sensitive rules and what they are for:
+
+| Rule | What it is for |
+|---|---|
+| Secrets: get, list, watch | Read the DX credentials (`portalCredentialsSecret`), the CA (`tlsCASecret`), the database administrator of `DXDatabase`, pull secrets and `substitutions` taken from Secrets |
+| Secrets: create, update, patch | Write the output Secret of `DXDatabase` (connection details for the backend) and the key of the Java extensions startup hook (`<release>-startup-hook`) |
+| ConfigMaps: create, update, patch | Keep DX's answers of `DXXMLAccess` and the reports of `DXWCMAdminTask` |
+| StatefulSets: patch | `DXJavaExtension`: roll the Web Engine out when an extension changes (an annotation on its pod template) |
+| Pods, PersistentVolumeClaims: patch | `DXJavaExtension` delivery `startupHook`: mark the Web Engine pods served and the startup volume seeded |
+| Jobs: create, delete | `DXJavaExtension` delivery `startupHook`: a short Job writes the startup script on the volume of the HCL chart |
+| Namespaces, MutatingWebhookConfigurations, EndpointSlices: read | `DXJavaExtension`: check the namespace label and that the webhook is registered and answering |
+| Deployments, StatefulSets, Jobs: read | `dependsOn`: wait for the backend before pushing |
+
+With `javaExtensions.enabled=true` (Helm; always registered by the OLM bundle, with `failurePolicy: Ignore`) a
+**mutating admission webhook** adds the init container that copies the extensions to the Web Engine pods, only in
+namespaces labelled `dx.europesip.com/java-extensions=enabled`.
+
+Report vulnerabilities privately: [SECURITY.md](SECURITY.md).
 
 ## Development
 
