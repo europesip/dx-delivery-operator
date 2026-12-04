@@ -75,7 +75,7 @@ las imágenes son públicos.
    ([más abajo](#instalar-desde-un-catálogo-operatorhubio-o-artifact-hub)).
 
    ```bash
-   helm upgrade --install dxop oci://ghcr.io/europesip/charts/dx-delivery-operator --version 0.17.3 \
+   helm upgrade --install dxop oci://ghcr.io/europesip/charts/dx-delivery-operator --version 0.18.0 \
      -n dxop-system --create-namespace --set dxclient.acceptLicense=true
    ```
 

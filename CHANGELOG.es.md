@@ -6,7 +6,7 @@ Para volver a una versión anterior: `helm upgrade dxop oci://ghcr.io/europesip/
 desde la 0.13.0, `oci://ghcr.io/europesip/charts/hcl-dx-scriptapp-operator` para la 0.12.x y anteriores
 (la 0.3.0 renombró los recursos: mira sus notas).
 
-## Sin publicar · Adoptar Script Applications existentes, portales virtuales por nombre de host
+## 0.18.0 · 2026-12-04 · Adoptar Script Applications existentes, portales virtuales por nombre de host
 
 - **`DXScriptApplication.spec.wcm.adopt`** (#91): si ya existe en DX una Script Application con el mismo nombre WCM
   (hecha a mano, con DX Transfer Studio o con una importación), el operador la adopta y la actualiza (DXClient

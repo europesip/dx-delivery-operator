@@ -8,8 +8,8 @@ description: >-
   of their backend, moves WCM libraries, themes, pages and portal bundles between portals, and keeps everything
   as declared (drift correction). Not an HCL product.
 type: application
-version: 0.17.3
-appVersion: "0.17.3"
+version: 0.18.0
+appVersion: "0.18.0"
 home: https://github.com/europesip/dx-delivery-operator
 icon: https://raw.githubusercontent.com/europesip/dx-delivery-operator/main/docs/images/europesip-icon.svg
 sources: [https://github.com/europesip/dx-delivery-operator]
@@ -39,25 +39,25 @@ annotations:
   # Images of this chart version (update with every release, like appVersion)
   artifacthub.io/images: |
     - name: manager
-      image: ghcr.io/europesip/dx-delivery-operator:0.17.3
+      image: ghcr.io/europesip/dx-delivery-operator:0.18.0
       platforms:
         - linux/amd64
     - name: dx-extensions-init
-      image: ghcr.io/europesip/dx-delivery-operator/dx-extensions-init:0.17.3
+      image: ghcr.io/europesip/dx-delivery-operator/dx-extensions-init:0.18.0
       platforms:
         - linux/amd64
   # Changes of this chart version, from CHANGELOG.md (replace with every release)
   artifacthub.io/changes: |
-    - kind: fixed
-      description: "DX Core: DXWCMLibraryImport names the folder of each library in the DXConnect archive after its title as a slug (Web Content -> web-content, it was -eb-ontent); library-<n> fallback and -2 suffix on collisions"
+    - kind: added
+      description: "DXScriptApplication spec.wcm.adopt: adopt and update an existing Script Application with the same WCM name instead of failing (off by default)"
       links:
-        - name: Issue 87
-          url: https://github.com/europesip/dx-delivery-operator/issues/87
-    - kind: fixed
-      description: "DXExport theme files and names from DX titles keep accented letters as plain letters (Intranet ÓRBITA -> intranet-orbita); DXTheme also finds the WebDAV zip under the old names"
+        - name: Issue 91
+          url: https://github.com/europesip/dx-delivery-operator/issues/91
+    - kind: added
+      description: "DXXMLAccess spec.virtualPortal.context host:<host name>: virtual portals mapped to a host name (Host header)"
       links:
-        - name: Issue 87
-          url: https://github.com/europesip/dx-delivery-operator/issues/87
+        - name: Issue 91
+          url: https://github.com/europesip/dx-delivery-operator/issues/91
   artifacthub.io/crds: |
     - kind: DXConnection
       version: v1alpha1
