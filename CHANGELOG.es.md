@@ -6,6 +6,17 @@ Para volver a una versión anterior: `helm upgrade dxop oci://ghcr.io/europesip/
 desde la 0.13.0, `oci://ghcr.io/europesip/charts/hcl-dx-scriptapp-operator` para la 0.12.x y anteriores
 (la 0.3.0 renombró los recursos: mira sus notas).
 
+## Sin publicar · Adoptar Script Applications existentes, portales virtuales por nombre de host
+
+- **`DXScriptApplication.spec.wcm.adopt`** (#91): si ya existe en DX una Script Application con el mismo nombre WCM
+  (hecha a mano, con DX Transfer Studio o con una importación), el operador la adopta y la actualiza (DXClient
+  `-wcmContentId`) en vez de fallar con *An item already exists at path …*. Desactivado por defecto: el operador nunca
+  toca un elemento que no creó si no se le pide. Evento `Adopted`, motivo `Adopted` en el historial.
+- **`DXXMLAccess.spec.virtualPortal.context: host:<nombre>`** (#91): un portal virtual asociado a un nombre de host (sin
+  contexto de URL) recibe las peticiones XMLAccess en la URL base con esa cabecera `Host`. Las librerías WCM siguen
+  necesitando un contexto.
+- Encontrado en una migración real (DX tradicional CF239 → DX Compose), junto con DX Transfer Studio 0.5.0.
+
 ## 0.17.3 · 2026-12-02 · Los nombres sacados de títulos de DX conservan sus letras (carpetas de librerías en DX Core, ficheros de temas)
 
 **Los nombres sacados de títulos de DX conservan sus letras** (#87, gemela de la issue #12 de DX Transfer Studio):

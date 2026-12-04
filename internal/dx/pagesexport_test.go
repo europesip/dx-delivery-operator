@@ -98,11 +98,11 @@ func TestPagesImportXMLUnnamedParent(t *testing.T) {
 
 func TestSetCreateOIDs(t *testing.T) {
 	for in, want := range map[string]string{
-		`<request type="update"><portal/></request>`:                                   `<request type="update" create-oids="true"><portal/></request>`,
-		`<request type="update" create-oids="false" x="1"><portal/></request>`:         `<request type="update" x="1" create-oids="true"><portal/></request>`,
-		`<request create-oids="true" type="update">`:                                   `<request type="update" create-oids="true">`,
-		"<?xml version=\"1.0\"?>\n<request\n type=\"update\">":                    "<?xml version=\"1.0\"?>\n<request type=\"update\" create-oids=\"true\">",
-		`<request>`:                                                                    `<request create-oids="true">`,
+		`<request type="update"><portal/></request>`:                           `<request type="update" create-oids="true"><portal/></request>`,
+		`<request type="update" create-oids="false" x="1"><portal/></request>`: `<request type="update" x="1" create-oids="true"><portal/></request>`,
+		`<request create-oids="true" type="update">`:                           `<request type="update" create-oids="true">`,
+		"<?xml version=\"1.0\"?>\n<request\n type=\"update\">":                 "<?xml version=\"1.0\"?>\n<request type=\"update\" create-oids=\"true\">",
+		`<request>`: `<request create-oids="true">`,
 	} {
 		if got := SetCreateOIDs(in); got != want {
 			t.Errorf("SetCreateOIDs(%q) = %q, want %q", in, got, want)

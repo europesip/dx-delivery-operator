@@ -6,6 +6,16 @@ To go back to an earlier release: `helm upgrade dxop oci://ghcr.io/europesip/cha
 for 0.13.0 and later, `oci://ghcr.io/europesip/charts/hcl-dx-scriptapp-operator` for 0.12.x and earlier
 (0.3.0 renamed the resources: see its notes).
 
+## Unreleased · Adopt existing Script Applications, virtual portals by host name
+
+- **`DXScriptApplication.spec.wcm.adopt`** (#91): a Script Application with the same WCM name that already exists in DX
+  (created by hand, by DX Transfer Studio or by an import) is adopted and updated (DXClient `-wcmContentId`) instead of
+  failing with *An item already exists at path …*. Off by default: the operator never touches an item it did not create
+  unless you say so. Event `Adopted`, history reason `Adopted`.
+- **`DXXMLAccess.spec.virtualPortal.context: host:<host name>`** (#91): a virtual portal mapped to a host name (no URL
+  context) receives the XMLAccess requests at the base URL with that `Host` header. WCM libraries still need a context.
+- Found in a real migration (traditional DX CF239 → DX Compose) together with DX Transfer Studio 0.5.0.
+
 ## 0.17.3 · 2026-12-02 · Names from DX titles keep their letters (DX Core library folders, theme files)
 
 **Names from DX titles keep their letters** (#87, twin of DX Transfer Studio issue #12):

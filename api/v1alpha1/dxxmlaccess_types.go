@@ -26,8 +26,9 @@ const (
 
 // XMLAccessVirtualPortal sends the requests to a virtual portal (/wps/config/<context>).
 type XMLAccessVirtualPortal struct {
-	// Context: URL context of the virtual portal (the part after /wps/portal/), for example "europesip".
-	// +kubebuilder:validation:Pattern=`^[A-Za-z0-9][A-Za-z0-9_-]*$`
+	// Context: URL context of the virtual portal (the part after /wps/portal/), for example "europesip", or
+	// "host:<host name>" for a virtual portal mapped to a host name (the requests go to the base URL with that Host).
+	// +kubebuilder:validation:Pattern=`^([A-Za-z0-9][A-Za-z0-9_-]*|host:[A-Za-z0-9][A-Za-z0-9.-]*)$`
 	Context string `json:"context"`
 }
 

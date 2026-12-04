@@ -99,6 +99,7 @@ Short names: `dxapp`, `dxsa`
 | `wcm.mainHtmlFile` | string | `index.html` | MainHTMLFile of the application (default index.html). |
 | `wcm.name` | string |  | Name of the WCM content: the key that makes a push an update. Default: the name of the resource. Do not change it after the first push (a new name creates a second application). |
 | `wcm.projectContext` | string |  | ProjectContext: push into this WCM project instead of publishing at once (the project must exist). |
+| `wcm.adopt` | boolean |  | Adopt: when the resource has no content ID yet and a Script Application with the same WCM name already exists in DX (created by hand, by DX Transfer Studio or by an import), take it and update it instead of failing with "An item already exists". Default false: an existing item is never touched unless you say so. |
 | `wcm.siteArea` | string | `Script Application Library/Script Applications/` | SiteArea where it is created (default "Script Application Library/Script Applications/"). |
 | `wcm.title` | string |  | Title shown in DX (default: the WCM name). |
 
@@ -625,7 +626,7 @@ Short names: `dxxml`
 | `timeout` | string |  | Timeout of each request. Default 10m. |
 | `variables` | object |  | Variables: ${NAME} in the XML is replaced by the value (not for secrets: the spec is plain text). |
 | `virtualPortal` | object |  | VirtualPortal: send the requests to this virtual portal. Empty: the base portal. |
-| `virtualPortal.context` | string (required) |  | Context: URL context of the virtual portal (the part after /wps/portal/), for example "europesip". |
+| `virtualPortal.context` | string (required) |  | Context: URL context of the virtual portal (the part after /wps/portal/), for example "europesip", or "host:<host name>" for a virtual portal mapped to a host name (the requests go to the base URL with that Host). |
 | `xml` | string |  | XML: one request, inline. |
 
 ### status

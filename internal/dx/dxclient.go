@@ -145,6 +145,8 @@ var (
 // PushRequest is a Script Application to push.
 type PushRequest struct {
 	SiteArea, Name, Title, Dir, MainHTMLFile, ProjectContext string
+	// ContentID: update this existing content item (DXClient -wcmContentId) instead of creating one by name.
+	ContentID string
 }
 
 // Push pushes a Script Application (create or update) and returns its WCM content ID. DXClient prints
@@ -158,9 +160,13 @@ func (d *DXClient) Push(ctx context.Context, cfg Config, p PushRequest) (string,
 	var out string
 	var err error
 	for attempt := 1; ; attempt++ {
-		out, err = d.run(ctx, cfg, extra, 10*time.Minute, "deploy-scriptapplication", "push",
+		args := []string{"deploy-scriptapplication", "push",
 			"-wcmSiteArea", p.SiteArea, "-wcmContentName", p.Name, "-wcmContentTitle", p.Title,
-			"-contentRoot", p.Dir, "-mainHtmlFile", p.MainHTMLFile)
+			"-contentRoot", p.Dir, "-mainHtmlFile", p.MainHTMLFile}
+		if p.ContentID != "" {
+			args = append(args, "-wcmContentId", p.ContentID)
+		}
+		out, err = d.run(ctx, cfg, extra, 10*time.Minute, args...)
 		if err != nil && attempt < d.PushAttempts && transient.MatchString(out) {
 			select {
 			case <-ctx.Done():

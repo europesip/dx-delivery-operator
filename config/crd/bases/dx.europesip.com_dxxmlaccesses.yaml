@@ -297,9 +297,10 @@ spec:
                   Empty: the base portal.'
                 properties:
                   context:
-                    description: 'Context: URL context of the virtual portal (the
-                      part after /wps/portal/), for example "europesip".'
-                    pattern: ^[A-Za-z0-9][A-Za-z0-9_-]*$
+                    description: |-
+                      Context: URL context of the virtual portal (the part after /wps/portal/), for example "europesip", or
+                      "host:<host name>" for a virtual portal mapped to a host name (the requests go to the base URL with that Host).
+                    pattern: ^([A-Za-z0-9][A-Za-z0-9_-]*|host:[A-Za-z0-9][A-Za-z0-9.-]*)$
                     type: string
                 required:
                 - context

@@ -45,6 +45,11 @@ type WCMSettings struct {
 	// ProjectContext: push into this WCM project instead of publishing at once (the project must exist).
 	// +optional
 	ProjectContext string `json:"projectContext,omitempty"`
+	// Adopt: when the resource has no content ID yet and a Script Application with the same WCM name already exists
+	// in DX (created by hand, by DX Transfer Studio or by an import), take it and update it instead of failing with
+	// "An item already exists". Default false: an existing item is never touched unless you say so.
+	// +optional
+	Adopt bool `json:"adopt,omitempty"`
 }
 
 // Substitution replaces ${NAME} in the text files of the application (.html, .js, .mjs, .css, .json, .txt,
