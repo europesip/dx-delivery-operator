@@ -180,3 +180,35 @@ func TestVirtualPortalHost(t *testing.T) {
 		t.Fatal("a context is not a host")
 	}
 }
+
+// Content imported a moment ago is not in the search index yet: FindContentByName asks WCM REST (#92).
+func TestFindContentByNameFallsBackToWCMREST(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/dx/api/core/v1/auth/login":
+			http.SetCookie(w, &http.Cookie{Name: "LtpaToken2", Value: "t", Path: "/"})
+			_, _ = w.Write([]byte(`{"statusCode":200}`))
+		case "/dx/api/core/v1/dxmyrest/webcontent/search":
+			_, _ = w.Write([]byte(`{"contents":[]}`))
+		case "/mycontenthandler/wcmrest/query":
+			if r.URL.Query().Get("type") != "Content" || r.URL.Query().Get("name") != "dxSEO" {
+				_, _ = w.Write([]byte(`{"feed":{}}`))
+				return
+			}
+			_, _ = w.Write([]byte(`{"feed":{"entry":[{"id":"wcmrest:other","name":"dxSEO copy","type":"Content"},` +
+				`{"id":"wcmrest:1f34","name":"dxSEO","type":"Content","title":{"lang":"en","value":"dxSEO"}}]}}`))
+		default:
+			w.WriteHeader(http.StatusNotFound)
+		}
+	}))
+	defer srv.Close()
+	c, _ := NewClient(Config{BaseURL: srv.URL, Username: "wpsadmin", Password: "secret", ContentHandlerPath: "/mycontenthandler"})
+	got, err := c.FindContentByName(context.Background(), "dxSEO")
+	if err != nil || got == nil || got.ID != "1f34" || got.Name != "dxSEO" {
+		t.Fatalf("FindContentByName = %+v, %v; want ID 1f34", got, err)
+	}
+	none, err := c.FindContentByName(context.Background(), "missing")
+	if err != nil || none != nil {
+		t.Fatalf("missing name = %+v, %v; want nil", none, err)
+	}
+}

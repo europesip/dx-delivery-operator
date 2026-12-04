@@ -8,8 +8,8 @@ description: >-
   of their backend, moves WCM libraries, themes, pages and portal bundles between portals, and keeps everything
   as declared (drift correction). Not an HCL product.
 type: application
-version: 0.18.0
-appVersion: "0.18.0"
+version: 0.18.1
+appVersion: "0.18.1"
 home: https://github.com/europesip/dx-delivery-operator
 icon: https://raw.githubusercontent.com/europesip/dx-delivery-operator/main/docs/images/europesip-icon.svg
 sources: [https://github.com/europesip/dx-delivery-operator]
@@ -39,25 +39,20 @@ annotations:
   # Images of this chart version (update with every release, like appVersion)
   artifacthub.io/images: |
     - name: manager
-      image: ghcr.io/europesip/dx-delivery-operator:0.18.0
+      image: ghcr.io/europesip/dx-delivery-operator:0.18.1
       platforms:
         - linux/amd64
     - name: dx-extensions-init
-      image: ghcr.io/europesip/dx-delivery-operator/dx-extensions-init:0.18.0
+      image: ghcr.io/europesip/dx-delivery-operator/dx-extensions-init:0.18.1
       platforms:
         - linux/amd64
   # Changes of this chart version, from CHANGELOG.md (replace with every release)
   artifacthub.io/changes: |
-    - kind: added
-      description: "DXScriptApplication spec.wcm.adopt: adopt and update an existing Script Application with the same WCM name instead of failing (off by default)"
+    - kind: fixed
+      description: "wcm.adopt finds a Script Application imported a moment ago (WCM REST lookup when the search index does not have it yet); the push is recorded as Adopted"
       links:
-        - name: Issue 91
-          url: https://github.com/europesip/dx-delivery-operator/issues/91
-    - kind: added
-      description: "DXXMLAccess spec.virtualPortal.context host:<host name>: virtual portals mapped to a host name (Host header)"
-      links:
-        - name: Issue 91
-          url: https://github.com/europesip/dx-delivery-operator/issues/91
+        - name: Issue 92
+          url: https://github.com/europesip/dx-delivery-operator/issues/92
   artifacthub.io/crds: |
     - kind: DXConnection
       version: v1alpha1

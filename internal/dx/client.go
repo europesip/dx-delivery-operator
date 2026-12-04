@@ -451,14 +451,43 @@ func (c *Client) FindContentByName(ctx context.Context, name string) (*Content, 
 		Contents []Content `json:"contents"`
 	}
 	if _, err := c.doJSON(ctx, http.MethodGet, ring+"/search?type=Content&limit=50&name="+url.QueryEscape(name), nil, &out); err != nil {
+		if !errors.Is(err, ErrNotFound) {
+			return nil, err
+		}
+	}
+	for i := range out.Contents {
+		if out.Contents[i].Name == name {
+			return &out.Contents[i], nil
+		}
+	}
+	// The ring search reads the search index, which does not see content imported a moment ago (a WCM library import
+	// or DX Transfer Studio, measured on CF239 on 4-dic): ask WCM REST, which reads the repository.
+	return c.findContentWCMREST(ctx, name)
+}
+
+// findContentWCMREST finds a content item by exact name with WCM REST v1 (/wcmrest/query?type=Content&name=…).
+func (c *Client) findContentWCMREST(ctx context.Context, name string) (*Content, error) {
+	var feed struct {
+		Feed struct {
+			Entry []struct {
+				ID      string `json:"id"`
+				Name    string `json:"name"`
+				Type    string `json:"type"`
+				Updated string `json:"updated"`
+				Title   any    `json:"title"`
+			} `json:"entry"`
+		} `json:"feed"`
+	}
+	path := c.cfg.ContentHandlerPath + "/wcmrest/query?type=Content&pagesize=50&name=" + url.QueryEscape(name)
+	if _, err := c.doJSON(ctx, http.MethodGet, path, nil, &feed); err != nil {
 		if errors.Is(err, ErrNotFound) {
 			return nil, nil
 		}
 		return nil, err
 	}
-	for i := range out.Contents {
-		if out.Contents[i].Name == name {
-			return &out.Contents[i], nil
+	for _, e := range feed.Feed.Entry {
+		if e.Name == name && (e.Type == "" || e.Type == "Content") {
+			return &Content{ID: strings.TrimPrefix(e.ID, "wcmrest:"), Name: e.Name, Title: e.Title}, nil
 		}
 	}
 	return nil, nil

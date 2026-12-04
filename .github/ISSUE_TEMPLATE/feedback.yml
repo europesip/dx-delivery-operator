@@ -59,7 +59,7 @@ body:
     attributes:
       label: Operator version
       description: "Chart or image version (helm list -A, or the CSV with OLM)."
-      placeholder: "0.18.0"
+      placeholder: "0.18.1"
   - type: textarea
     id: tried
     attributes:
