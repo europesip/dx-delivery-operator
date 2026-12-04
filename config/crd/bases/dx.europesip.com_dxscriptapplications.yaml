@@ -280,6 +280,12 @@ spec:
               wcm:
                 description: WCM settings.
                 properties:
+                  adopt:
+                    description: |-
+                      Adopt: when the resource has no content ID yet and a Script Application with the same WCM name already exists
+                      in DX (created by hand, by DX Transfer Studio or by an import), take it and update it instead of failing with
+                      "An item already exists". Default false: an existing item is never touched unless you say so.
+                    type: boolean
                   mainHtmlFile:
                     default: index.html
                     description: MainHTMLFile of the application (default index.html).

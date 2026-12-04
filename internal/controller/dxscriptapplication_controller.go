@@ -212,8 +212,21 @@ func (r *DXScriptApplicationReconciler) reconcile(ctx context.Context, sa *dxv1.
 		return ctrl.Result{RequeueAfter: conn.Resync()}, nil
 	}
 
+	// adopt (#91): a Script Application with this WCM name made outside the operator is updated instead of failing
+	adoptID := ""
+	if sa.Status.ContentID == "" && w.Adopt {
+		c, err := conn.Client.FindContentByName(ctx, w.Name)
+		if err != nil {
+			return fail("DXError", err, retryFailed)
+		}
+		if c != nil {
+			adoptID = c.ID
+			reason = "Adopted"
+			r.Recorder.Eventf(sa, nil, corev1.EventTypeNormal, "Adopted", "Push", "%q already existed in DX (content ID %s): adopted (wcm.adopt: true)", w.Name, c.ID)
+		}
+	}
 	id, _, err := r.DXClient.Push(ctx, conn.Config, dx.PushRequest{SiteArea: w.SiteArea, Name: w.Name, Title: w.Title,
-		Dir: prep.Dir, MainHTMLFile: w.MainHTMLFile, ProjectContext: w.ProjectContext})
+		Dir: prep.Dir, MainHTMLFile: w.MainHTMLFile, ProjectContext: w.ProjectContext, ContentID: adoptID})
 	if err != nil {
 		return fail("PushFailed", err, retryFailed)
 	}

@@ -171,3 +171,12 @@ func TestLoginWithoutRingAPI(t *testing.T) {
 		t.Fatalf("form login fallback: %v", err)
 	}
 }
+
+func TestVirtualPortalHost(t *testing.T) {
+	if h, ok := VirtualPortalHost("host:demohost.example.com"); !ok || h != "demohost.example.com" {
+		t.Fatalf("%q %v", h, ok)
+	}
+	if _, ok := VirtualPortalHost("aeat"); ok {
+		t.Fatal("a context is not a host")
+	}
+}

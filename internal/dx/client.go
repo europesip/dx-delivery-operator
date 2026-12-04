@@ -369,7 +369,10 @@ func (c *Client) XMLAccessAt(ctx context.Context, vpContext, request string) (st
 		}
 	}
 	path := c.wpsRoot() + "/config"
-	if vpContext != "" {
+	host := ""
+	if h, ok := VirtualPortalHost(vpContext); ok {
+		host = h // a virtual portal reached by host name: XMLAccess of the base URL with that Host header
+	} else if vpContext != "" {
 		path += "/" + url.PathEscape(vpContext)
 	}
 	mu, _ := xmlAccessLocks.LoadOrStore(c.lockID(), &sync.Mutex{})
@@ -384,7 +387,7 @@ func (c *Client) XMLAccessAt(ctx context.Context, vpContext, request string) (st
 			case <-time.After(time.Duration(attempt) * 2 * time.Second):
 			}
 		}
-		out, empty, err := c.xmlAccessOnce(ctx, path, request)
+		out, empty, err := c.xmlAccessOnce(ctx, path, request, host)
 		if err == nil || !empty {
 			return out, err
 		}
@@ -393,8 +396,11 @@ func (c *Client) XMLAccessAt(ctx context.Context, vpContext, request string) (st
 	return "", last
 }
 
-func (c *Client) xmlAccessOnce(ctx context.Context, path, request string) (string, bool, error) {
+func (c *Client) xmlAccessOnce(ctx context.Context, path, request, host string) (string, bool, error) {
 	req, _ := http.NewRequestWithContext(ctx, http.MethodPost, c.cfg.BaseURL+path, strings.NewReader(request))
+	if host != "" {
+		req.Host = host
+	}
 	req.SetBasicAuth(c.cfg.Username, c.cfg.Password)
 	req.Header.Set("Content-Type", "text/xml; charset=UTF-8")
 	hc := *c.http
@@ -653,4 +659,14 @@ func (c *Client) AssetURL(ctx context.Context, collectionID, assetID string, max
 		case <-time.After(2 * time.Second):
 		}
 	}
+}
+
+// VirtualPortalHost: a virtual portal written "host:<host name>" (mapped to a host name instead of a URL context)
+// answers the host name. Only XMLAccess (pages, themes) supports it; WCM libraries need the context.
+func VirtualPortalHost(vp string) (string, bool) {
+	if strings.HasPrefix(vp, "host:") {
+		h := strings.TrimSpace(strings.TrimPrefix(vp, "host:"))
+		return h, h != ""
+	}
+	return "", false
 }
