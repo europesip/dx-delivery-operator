@@ -6,6 +6,11 @@ Para volver a una versión anterior: `helm upgrade dxop oci://ghcr.io/europesip/
 desde la 0.13.0, `oci://ghcr.io/europesip/charts/hcl-dx-scriptapp-operator` para la 0.12.x y anteriores
 (la 0.3.0 renombró los recursos: mira sus notas).
 
+## 0.18.1 · 2026-12-04 · wcm.adopt encuentra el contenido recién importado
+
+- **`wcm.adopt` encuentra una Script Application recién importada** (#92): la búsqueda por nombre solo usaba el índice de
+  búsqueda, que aún no ve lo recién importado; ahora pregunta también a WCM REST, y el envío queda como `Adopted` (evento e historial).
+
 ## 0.18.0 · 2026-12-04 · Adoptar Script Applications existentes, portales virtuales por nombre de host
 
 - **`DXScriptApplication.spec.wcm.adopt`** (#91): si ya existe en DX una Script Application con el mismo nombre WCM
